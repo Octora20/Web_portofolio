@@ -38,7 +38,7 @@
     <header class="header">
         <nav class="nav container">
             <a href="#" class="logo">
-                <span class="logo-accent">&lt;</span>My<span class="logo-accent">.Porto /&gt;</span>
+                <span class="logo-accent">&lt;</span>Octo<span class="logo-accent">.Ramadhan/&gt;</span>
             </a>
             
             <div class="nav-menu" id="navMenu">
@@ -79,7 +79,7 @@
         <section class="hero section" id="home">
             <div class="hero-container container grid">
                 <!-- Left: Mock Code Card -->
-                <div class="hero-card glass-panel">
+                <div class="hero-card glass-panel scroll-reveal-left">
                     <div class="card-header">
                         <div class="card-dots">
                             <span class="dot red"></span>
@@ -90,9 +90,9 @@
                     </div>
                     <div class="card-body">
                         <div class="card-profile-img-wrapper">
-                            <img src="avatar.png" alt="Yohan Profile Picture" class="card-profile-img">
+                            <img src="avatar.png" alt="Yohan Profile Picture" class="card-profile-img" id="heroAvatarImg">
                         </div>
-                        <pre><code><span class="keyword">const</span> developer = {
+                        <pre><code id="heroCodeSnippet"><span class="keyword">const</span> developer = {
   name: <span class="string">'Yohan Octora Ramadhani'</span>,
   role: <span class="string">'Front-End & Mobile Dev'</span>,
   education: <span class="string">'Informatics ITATS'</span>,
@@ -106,31 +106,31 @@
                 </div>
 
                 <!-- Center: Greeting & Intro -->
-                <div class="hero-intro">
-                    <span class="hero-tag">DEVELOPER</span>
+                <div class="hero-intro scroll-reveal delay-1">
+                    <span class="hero-tag" id="heroTag">DEVELOPER</span>
                     <h1 class="hero-title">
                         Halo, <br>
-                        Saya <span class="gradient-text">Yohan</span>,<br>
-                        Front-End & Mobile Developer
+                        Saya <span class="gradient-text" id="heroName">Yohan</span>,<br>
+                        <span id="heroRole" class="typewriter-text">Front-End Developer</span><span class="typing-cursor">|</span>
                     </h1>
-                    <p class="hero-description">
-                        Saya membantu mengembangkan solusi website dan aplikasi mobile (Android/iOS) yang interaktif dan responsif menggunakan React dan Flutter.
+                    <p class="hero-description" id="heroDescription">
+                        Saya membantu mengembangkan solusi website yang interaktif dan responsif menggunakan React dan Laravel.
                     </p>
                     <a href="#contact" class="btn btn-primary let-talk-btn">Mari Bicara <i class="fa-solid fa-paper-plane"></i></a>
                 </div>
 
                 <!-- Right: Stats Pill -->
-                <div class="stats-pill glass-panel">
+                <div class="stats-pill glass-panel scroll-reveal-right delay-2">
                     <div class="stat-item">
-                        <span class="stat-num">5</span>
+                        <span class="stat-num" id="statLangNum">5</span>
                         <span class="stat-lbl">Bahasa<br>Pemrograman</span>
                     </div>
                     <div class="stat-item">
-                        <span class="stat-num">6</span>
+                        <span class="stat-num" id="statToolsNum">6</span>
                         <span class="stat-lbl">Development<br>Tools</span>
                     </div>
                     <div class="stat-item">
-                        <span class="stat-num">3+</span>
+                        <span class="stat-num" id="statExpNum">3+</span>
                         <span class="stat-lbl">Tahun<br>Belajar & Proyek</span>
                     </div>
                 </div>
@@ -140,39 +140,35 @@
         <!-- About Section -->
         <section class="about section" id="about">
             <div class="container">
-                <span class="section-subtitle">Kenalan Lebih Dekat</span>
-                <h2 class="section-title">Tentang Saya & Skill</h2>
+                <span class="section-subtitle scroll-reveal">Kenalan Lebih Dekat</span>
+                <h2 class="section-title scroll-reveal delay-1">Tentang Saya & Skill</h2>
 
                 <div class="about-container grid">
-                    <div class="about-text-content">
+                    <div class="about-text-content scroll-reveal-left delay-1">
                         <h3>Siapa Saya</h3>
-                        <p class="about-description">
+                        <p class="about-description" id="aboutBio1">
                             Saya adalah seorang Front-End Developer dan mahasiswa Teknik Informatika aktif semester 6 di ITATS (Institut Teknologi Adhitama Surabaya). Fokus utama saya adalah menciptakan antarmuka pengguna (UI) yang lancar dan mengintegrasikannya dengan logika back-end API yang solid.
                         </p>
-                        <p class="about-description">
-                            Dalam pengembangan aplikasi mobile, saya menggunakan **Flutter** dan **React Native (React)** untuk membangun aplikasi Android & iOS yang berkinerja tinggi, responsif, dan interaktif.
+                        <p class="about-description" id="aboutBio2">
+                            Dalam pengembangan aplikasi mobile, saya menggunakan Flutter dan React Native (React) untuk membangun aplikasi Android & iOS yang berkinerja tinggi, responsif, dan interaktif.
                         </p>
                         
                         <div class="about-stats grid">
-                            <!-- <div class="stat-card glass-panel">
-                                <span class="stat-num">Semester 6</span>
-                                <span class="stat-text">Kuliah Aktif di ITATS</span>
-                            </div> -->
-                            <div class="stat-card glass-panel">
-                                <span class="stat-num">Mobile</span>
-                                <span class="stat-text">Flutter & React Native</span>
+                            <div class="stat-card glass-panel scroll-reveal-scale delay-2">
+                                <span class="stat-num" id="statPill1Title">Mobile</span>
+                                <span class="stat-text" id="statPill1Desc">Flutter & React Native</span>
                             </div>
-                            <div class="stat-card glass-panel">
-                                <span class="stat-num">Web</span>
-                                <span class="stat-text">React.js & Laravel</span>
+                            <div class="stat-card glass-panel scroll-reveal-scale delay-3">
+                                <span class="stat-num" id="statPill2Title">Web</span>
+                                <span class="stat-text" id="statPill2Desc">React.js & Laravel</span>
                             </div>
                         </div>
                     </div>
 
-                    <div class="about-skills-content">
+                    <div class="about-skills-content scroll-reveal-right delay-2">
                         <h3>Persentase Keahlian</h3>
                         
-                        <div class="skills-category-card glass-panel">
+                        <div class="skills-category-card glass-panel scroll-reveal delay-1">
                             <h4><i class="fa-solid fa-laptop-code"></i> Web Development</h4>
                             <div class="skill-progress-bar">
                                 <div class="skill-info">
@@ -212,7 +208,7 @@
                             </div>
                         </div>
 
-                        <div class="skills-category-card glass-panel">
+                        <div class="skills-category-card glass-panel scroll-reveal delay-2">
                             <h4><i class="fa-solid fa-mobile-screen-button"></i> App Development (Android)</h4>
                             <div class="skill-progress-bar">
                                 <div class="skill-info">
@@ -251,13 +247,20 @@
         <!-- Projects Section -->
         <section class="projects section" id="projects">
             <div class="container">
-                <span class="section-subtitle">Karya Kreatif Saya</span>
-                <h2 class="section-title">Proyek Unggulan</h2>
+                <span class="section-subtitle scroll-reveal">Karya Kreatif Saya</span>
+                <h2 class="section-title scroll-reveal delay-1">Proyek Unggulan</h2>
+
+                <!-- Project Category Filters -->
+                <div class="project-filters scroll-reveal delay-2">
+                    <button class="filter-btn active" data-filter="all">Semua Proyek</button>
+                    <button class="filter-btn" data-filter="web">Aplikasi Web</button>
+                    <button class="filter-btn" data-filter="mobile">Aplikasi Mobile</button>
+                </div>
 
                 <!-- Projects Grid -->
-                <div class="projects-container grid">
+                <div class="projects-container grid" id="projectsContainer">
                     <!-- Project 1 -->
-                    <div class="project-card glass-panel" data-category="web">
+                    <div class="project-card glass-panel scroll-reveal-scale delay-1" data-category="web">
                         <div class="project-img-wrapper">
                             <div class="project-img-placeholder gradient-project-1">
                                 <i class="fa-solid fa-house-chimney project-icon"></i>
@@ -280,7 +283,7 @@
                     </div>
 
                     <!-- Project 2 -->
-                    <div class="project-card glass-panel" data-category="web">
+                    <div class="project-card glass-panel scroll-reveal-scale delay-2" data-category="web">
                         <div class="project-img-wrapper">
                             <div class="project-img-placeholder gradient-project-2">
                                 <i class="fa-solid fa-key project-icon"></i>
@@ -308,25 +311,25 @@
         <!-- Contact Section -->
         <section class="contact section" id="contact">
             <div class="container">
-                <span class="section-subtitle">Mari Berkolaborasi</span>
-                <h2 class="section-title">Hubungi Saya</h2>
+                <span class="section-subtitle scroll-reveal">Mari Berkolaborasi</span>
+                <h2 class="section-title scroll-reveal delay-1">Hubungi Saya</h2>
 
                 <div class="contact-container grid">
-                    <div class="contact-info">
+                    <div class="contact-info scroll-reveal-left delay-1">
                         <h3>Informasi Kontak</h3>
                         <p class="contact-description">
                             Punya proyek menarik yang ingin dikolaborasikan atau sekadar ingin menyapa? Silakan hubungi saya melalui formulir atau saluran langsung di bawah!
                         </p>
                         
                         <div class="contact-details">
-                            <div class="contact-card glass-panel">
+                            <div class="contact-card glass-panel scroll-reveal delay-2">
                                 <i class="fa-solid fa-envelope contact-icon"></i>
                                 <div>
                                     <span class="contact-label">Email Saya</span>
                                     <a href="mailto:yohanoctora04@gmail.com" class="contact-val">yohanoctora04@gmail.com</a>
                                 </div>
                             </div>
-                            <div class="contact-card glass-panel">
+                            <div class="contact-card glass-panel scroll-reveal delay-3">
                                 <i class="fa-solid fa-map-pin contact-icon"></i>
                                 <div>
                                     <span class="contact-label">Lokasi</span>
@@ -336,7 +339,7 @@
                         </div>
                     </div>
 
-                    <div class="contact-form-wrapper glass-panel">
+                    <div class="contact-form-wrapper glass-panel scroll-reveal-right delay-2">
                         <form id="contactForm" class="contact-form">
                             <div class="form-group">
                                 <label for="name">Nama Anda</label>
@@ -366,7 +369,7 @@
         <div class="footer-container container grid">
             <div>
                 <a href="#" class="logo footer-logo">
-                    <span class="logo-accent">&lt;</span>My<span class="logo-accent">.Porto /&gt;</span>
+                    <span class="logo-accent">&lt;</span>Octo<span class="logo-accent">.Ramadhan/&gt;</span>
                 </a>
                 <p class="footer-desc">Membangun solusi web premium dan interaktif.</p>
             </div>
@@ -378,9 +381,15 @@
             </div>
         </div>
         <div class="footer-copy container">
-            <p>&copy; 2026 Yohan Octora Ramadhani. Hak cipta dilindungi undang-undang.</p>
+            <p>&copy; 2026 Yohan Octora Ramadhani. Hak cipta dilindungi undang-undang. &bull; <a href="admin.html" style="color:var(--text-color-light);font-size:0.75rem"><i class="fa-solid fa-lock"></i> Admin</a></p>
         </div>
     </footer>
+
+    <!-- Firebase SDK (v8 Compat) -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="firebase-config.js"></script>
 
     <!-- Custom Script -->
     <script src="script.js"></script>

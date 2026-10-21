@@ -1,0 +1,543 @@
+/* ==================== ADMIN PANEL STYLES ==================== */
+.admin-body {
+    min-height: 100vh;
+    background: var(--gradient-body);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Login Card */
+.admin-login-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.admin-login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 2.5rem 2rem;
+    border-radius: 20px;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.login-header h2 {
+    font-size: 1.5rem;
+    margin-top: 1rem;
+    margin-bottom: 0.25rem;
+}
+
+.login-header p {
+    font-size: var(--smaller-font-size);
+    color: var(--text-color-light);
+}
+
+.admin-form .form-group {
+    margin-bottom: 1.25rem;
+}
+
+.admin-form label {
+    display: block;
+    font-size: var(--smaller-font-size);
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: var(--text-color-light);
+}
+
+.admin-form input,
+.admin-form textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    font-size: var(--small-font-size);
+    transition: var(--transition);
+}
+
+.admin-form input:focus,
+.admin-form textarea:focus {
+    border-color: var(--second-color);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.btn-block {
+    width: 100%;
+    justify-content: center;
+    margin-top: 0.5rem;
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 1.75rem;
+    font-size: var(--smaller-font-size);
+}
+
+.login-footer a {
+    color: var(--second-color);
+}
+
+.admin-alert {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: var(--smaller-font-size);
+    margin-top: 1rem;
+    text-align: center;
+}
+
+.admin-alert.error {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #f87171;
+}
+
+/* Dashboard Topbar */
+.admin-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-radius: 0 0 16px 16px;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: none;
+}
+
+.topbar-brand {
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.user-badge {
+    font-size: var(--smaller-font-size);
+    background: rgba(6, 182, 212, 0.15);
+    color: var(--second-color);
+    border: 1px solid rgba(6, 182, 212, 0.3);
+    padding: 0.3rem 0.75rem;
+    border-radius: 20px;
+}
+
+.btn-sm {
+    padding: 0.45rem 1rem;
+    font-size: var(--smaller-font-size);
+}
+
+/* Tabs */
+.admin-content {
+    padding-top: 2rem;
+    padding-bottom: 4rem;
+}
+
+.admin-tabs {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.75rem;
+}
+
+.tab-btn {
+    padding: 0.65rem 1.25rem;
+    border-radius: 8px;
+    font-size: var(--small-font-size);
+    font-weight: 600;
+    color: var(--text-color-light);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tab-btn.active, .tab-btn:hover {
+    background: rgba(6, 182, 212, 0.15);
+    color: var(--second-color);
+}
+
+.tab-pane {
+    display: none;
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+.pane-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+/* Table */
+.admin-table-wrapper {
+    overflow-x: auto;
+    border-radius: 12px;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: var(--small-font-size);
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.admin-table th {
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-color-light);
+    font-weight: 600;
+}
+
+.admin-table tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-table tr:hover td {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.table-loading {
+    text-align: center;
+    color: var(--text-color-light);
+    padding: 2.5rem !important;
+}
+
+.tag-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    background: rgba(139, 92, 246, 0.15);
+    color: #c084fc;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    margin: 0.15rem;
+}
+
+.table-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: var(--transition);
+}
+
+.btn-icon.edit {
+    background: rgba(6, 182, 212, 0.15);
+    color: var(--second-color);
+}
+
+.btn-icon.edit:hover {
+    background: var(--second-color);
+    color: #fff;
+}
+
+.btn-icon.delete {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+}
+
+.btn-icon.delete:hover {
+    background: #ef4444;
+    color: #fff;
+}
+
+/* Modal */
+.admin-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(6px);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.admin-modal.show {
+    display: flex;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 580px;
+    padding: 2rem;
+    border-radius: 16px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.modal-close {
+    font-size: 1.5rem;
+    color: var(--text-color-light);
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    color: #fff;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-row-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+/* ==================== STATS OVERVIEW CARDS ==================== */
+.admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.admin-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: 16px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.admin-stat-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(6, 182, 212, 0.4);
+}
+
+.admin-stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+}
+
+.admin-stat-icon.cyan {
+    background: rgba(6, 182, 212, 0.15);
+    color: var(--second-color);
+}
+
+.admin-stat-icon.purple {
+    background: rgba(139, 92, 246, 0.15);
+    color: #c084fc;
+}
+
+.admin-stat-icon.orange {
+    background: rgba(249, 115, 22, 0.15);
+    color: #fb923c;
+}
+
+.admin-stat-icon.green {
+    background: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+}
+
+.admin-stat-title {
+    font-size: var(--smaller-font-size);
+    color: var(--text-color-light);
+    display: block;
+    margin-bottom: 0.2rem;
+}
+
+.admin-stat-details h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* ==================== SEARCH BOX & ACTIONS ==================== */
+.pane-title-group h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.2rem;
+}
+
+.pane-desc {
+    font-size: var(--smaller-font-size);
+    color: var(--text-color-light);
+}
+
+.pane-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-box i {
+    position: absolute;
+    left: 0.85rem;
+    color: var(--text-color-light);
+    font-size: 0.85rem;
+}
+
+.search-box input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 0.45rem 1rem 0.45rem 2.2rem;
+    font-size: var(--smaller-font-size);
+    color: var(--text-color);
+    width: 200px;
+    transition: var(--transition);
+}
+
+.search-box input:focus {
+    width: 240px;
+    border-color: var(--second-color);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Status & Thumbnail table cells */
+.table-thumb {
+    width: 48px;
+    height: 36px;
+    border-radius: 6px;
+    object-fit: cover;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+}
+
+.table-thumb-placeholder {
+    width: 48px;
+    height: 36px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(6, 182, 212, 0.1);
+    color: var(--second-color);
+    font-size: 0.85rem;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.72rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.status-badge.unread {
+    background: rgba(249, 115, 22, 0.15);
+    color: #fb923c;
+    border: 1px solid rgba(249, 115, 22, 0.35);
+}
+
+.status-badge.read {
+    background: rgba(34, 197, 94, 0.12);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+/* Live Thumbnail Preview in Modal */
+.thumbnail-preview-box {
+    margin-bottom: 1.25rem;
+    padding: 0.5rem;
+    border: 1px dashed var(--border-color);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.thumbnail-preview-box img {
+    max-height: 140px;
+    border-radius: 6px;
+    object-fit: cover;
+    margin: 0 auto;
+}
+
+/* ==================== PROFILE SETTINGS FORM ==================== */
+.profile-settings-wrapper {
+    padding: 2rem;
+    border-radius: 16px;
+    max-width: 800px;
+}
+
+.profile-form-footer {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+}
+
+.save-feedback {
+    font-size: var(--small-font-size);
+    color: #22c55e;
+    font-weight: 500;
+}
+
+@media screen and (max-width: 768px) {
+    .form-row, .form-row-3 {
+        grid-template-columns: 1fr;
+    }
+    .pane-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    .pane-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .search-box input {
+        width: 100%;
+    }
+}

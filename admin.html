@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Yohan Portofolio</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Base CSS & Admin CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="dark-theme admin-body">
+
+    <!-- LOGIN SCREEN -->
+    <div id="loginSection" class="admin-login-wrapper">
+        <div class="admin-login-card glass-panel">
+            <div class="login-header">
+                <a href="index.html" class="logo">
+                    <span class="logo-accent">&lt;</span>Octo<span class="logo-accent">.Ramadhan/&gt;</span>
+                </a>
+                <h2>Admin Login</h2>
+                <p>Masukkan kredensial Firebase Anda</p>
+            </div>
+
+            <form id="loginForm" class="admin-form">
+                <div class="form-group">
+                    <label for="loginEmail"><i class="fa-solid fa-envelope"></i> Email</label>
+                    <input type="email" id="loginEmail" placeholder="admin@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword"><i class="fa-solid fa-lock"></i> Password</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" id="btnLogin">
+                    Masuk ke Dashboard <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                </button>
+                <div id="loginError" class="admin-alert error" style="display: none;"></div>
+            </form>
+            
+            <div class="login-footer">
+                <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Kembali ke Portofolio</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN DASHBOARD SCREEN (Hidden by default until logged in) -->
+    <div id="dashboardSection" class="admin-dashboard" style="display: none;">
+        <!-- Topbar -->
+        <header class="admin-topbar glass-panel">
+            <div class="topbar-brand">
+                <span class="logo-accent">&lt;</span>Admin<span class="logo-accent">.Panel /&gt;</span>
+            </div>
+            <div class="topbar-user">
+                <span id="userEmailBadge" class="user-badge">admin</span>
+                <button id="btnLogout" class="btn btn-secondary btn-sm">
+                    Keluar <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="admin-content container">
+            <!-- 📊 STATISTIK RINGKAS DASHBOARD (FITUR 2) -->
+            <div class="admin-stats-grid">
+                <div class="admin-stat-card glass-panel">
+                    <div class="admin-stat-icon cyan"><i class="fa-solid fa-folder-tree"></i></div>
+                    <div class="admin-stat-details">
+                        <span class="admin-stat-title">Total Proyek</span>
+                        <h3 id="statTotalProjects">0</h3>
+                    </div>
+                </div>
+                <div class="admin-stat-card glass-panel">
+                    <div class="admin-stat-icon purple"><i class="fa-solid fa-envelope"></i></div>
+                    <div class="admin-stat-details">
+                        <span class="admin-stat-title">Semua Pesan</span>
+                        <h3 id="statTotalMessages">0</h3>
+                    </div>
+                </div>
+                <div class="admin-stat-card glass-panel">
+                    <div class="admin-stat-icon orange"><i class="fa-solid fa-envelope-open-text"></i></div>
+                    <div class="admin-stat-details">
+                        <span class="admin-stat-title">Pesan Belum Dibaca</span>
+                        <h3 id="statUnreadMessages">0</h3>
+                    </div>
+                </div>
+                <div class="admin-stat-card glass-panel">
+                    <div class="admin-stat-icon green"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="admin-stat-details">
+                        <span class="admin-stat-title">Status Firebase</span>
+                        <h3 style="color:#22c55e;font-size:1.1rem">Connected</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="admin-tabs">
+                <button class="tab-btn active" data-tab="tabProjects">
+                    <i class="fa-solid fa-folder-open"></i> Kelola Proyek (<span id="projectCount">0</span>)
+                </button>
+                <button class="tab-btn" data-tab="tabMessages">
+                    <i class="fa-solid fa-inbox"></i> Pesan Masuk (<span id="messageCount">0</span>)
+                </button>
+                <button class="tab-btn" data-tab="tabProfile">
+                    <i class="fa-solid fa-user-gear"></i> Biodata & Profil
+                </button>
+            </div>
+
+            <!-- TAB 1: KELOLA PROYEK -->
+            <div id="tabProjects" class="tab-pane active">
+                <div class="pane-header">
+                    <div class="pane-title-group">
+                        <h3>Daftar Proyek Portofolio</h3>
+                        <p class="pane-desc">Semua perubahan langsung sinkron real-time di halaman utama</p>
+                    </div>
+                    <div class="pane-actions">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="projectSearchInput" placeholder="Cari judul / tag...">
+                        </div>
+                        <button id="btnOpenProjectModal" class="btn btn-primary btn-sm">
+                            <i class="fa-solid fa-plus"></i> Tambah Proyek
+                        </button>
+                    </div>
+                </div>
+
+                <div class="admin-table-wrapper glass-panel">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Thumbnail</th>
+                                <th>Judul</th>
+                                <th>Kategori</th>
+                                <th>Teknologi (Tags)</th>
+                                <th>Link Demo / Repo</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projectsTableBody">
+                            <tr>
+                                <td colspan="6" class="table-loading">Memuat proyek dari Firestore...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 2: PESAN MASUK (INBOX FORM KONTAK) -->
+            <div id="tabMessages" class="tab-pane">
+                <div class="pane-header">
+                    <div class="pane-title-group">
+                        <h3>Pesan Masuk dari Formulir Kontak</h3>
+                        <p class="pane-desc">Pesan yang dikirimkan oleh pengunjung lewat form portofolio</p>
+                    </div>
+                    <div class="pane-actions">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="messageSearchInput" placeholder="Cari nama, email, pesan...">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-table-wrapper glass-panel">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Status</th>
+                                <th>Waktu</th>
+                                <th>Pengirim</th>
+                                <th>Email</th>
+                                <th>Pesan</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="messagesTableBody">
+                            <tr>
+                                <td colspan="6" class="table-loading">Memuat pesan...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 3: KELOLA BIODATA & PROFIL DEVELOPER (FITUR 3) -->
+            <div id="tabProfile" class="tab-pane">
+                <div class="pane-header">
+                    <div class="pane-title-group">
+                        <h3>Pengaturan Profil & Biodata</h3>
+                        <p class="pane-desc">Ubah teks bio, nama, role, dan statistik hero tanpa perlu edit kode HTML</p>
+                    </div>
+                </div>
+
+                <div class="profile-settings-wrapper glass-panel">
+                    <form id="profileSettingsForm" class="admin-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profileName"><i class="fa-solid fa-user"></i> Nama Tampilan</label>
+                                <input type="text" id="profileName" placeholder="Contoh: Yohan Octora Ramadhani" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="profileRole"><i class="fa-solid fa-code"></i> Role / Pekerjaan</label>
+                                <input type="text" id="profileRole" placeholder="Contoh: Front-End & Mobile Dev" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profileAvatarUrl"><i class="fa-solid fa-image"></i> URL Foto Avatar (Kosongkan jika pakai avatar bawaan)</label>
+                                <input type="url" id="profileAvatarUrl" placeholder="https://... atau avatar.png">
+                            </div>
+                            <div class="form-group">
+                                <label for="profileEducation"><i class="fa-solid fa-graduation-cap"></i> Pendidikan / Kampus</label>
+                                <input type="text" id="profileEducation" placeholder="Contoh: Informatics ITATS">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profileSkills"><i class="fa-solid fa-tags"></i> Keahlian Kode (Pisahkan koma)</label>
+                            <input type="text" id="profileSkills" placeholder="React, JavaScript, Laravel, Flutter">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profileHeroDesc"><i class="fa-solid fa-align-left"></i> Deskripsi Singkat Hero</label>
+                            <textarea id="profileHeroDesc" rows="2" placeholder="Saya membantu mengembangkan solusi website..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profileBioAbout"><i class="fa-solid fa-id-card"></i> Paragraf Tentang Saya (About)</label>
+                            <textarea id="profileBioAbout" rows="3" placeholder="Saya adalah seorang Front-End Developer..."></textarea>
+                        </div>
+
+                        <div class="form-row-3">
+                            <div class="form-group">
+                                <label for="statLang"><i class="fa-solid fa-language"></i> Jml Bahasa</label>
+                                <input type="text" id="statLang" placeholder="5">
+                            </div>
+                            <div class="form-group">
+                                <label for="statTools"><i class="fa-solid fa-screwdriver-wrench"></i> Jml Tools</label>
+                                <input type="text" id="statTools" placeholder="6">
+                            </div>
+                            <div class="form-group">
+                                <label for="statExp"><i class="fa-solid fa-business-time"></i> Pengalaman</label>
+                                <input type="text" id="statExp" placeholder="3+">
+                            </div>
+                        </div>
+
+                        <div class="profile-form-footer">
+                            <button type="submit" class="btn btn-primary" id="btnSaveProfile">
+                                Simpan Profil ke Firestore <i class="fa-solid fa-floppy-disk"></i>
+                            </button>
+                            <span id="profileSaveFeedback" class="save-feedback" style="display:none;"></span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: FORM TAMBAH / EDIT PROYEK DENGAN URL GAMBAR THUMBNAIL (FITUR 4) -->
+    <div id="projectModal" class="admin-modal">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3 id="modalTitle">Tambah Proyek Baru</h3>
+                <button type="button" class="modal-close" id="btnCloseModal">&times;</button>
+            </div>
+            <form id="projectForm" class="admin-form">
+                <input type="hidden" id="projectId">
+                
+                <div class="form-group">
+                    <label for="projectTitleInput">Judul Proyek</label>
+                    <input type="text" id="projectTitleInput" placeholder="Contoh: E-Commerce Mobile App" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="projectCategoryInput">Kategori Proyek</label>
+                        <input type="text" id="projectCategoryInput" placeholder="Contoh: Aplikasi Web / Aplikasi Mobile" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="projectImageUrlInput"><i class="fa-regular fa-image"></i> URL Gambar Thumbnail (Opsional)</label>
+                        <input type="url" id="projectImageUrlInput" placeholder="https://images.unsplash.com/... atau link foto">
+                    </div>
+                </div>
+
+                <!-- Live Preview Thumbnail Image -->
+                <div id="thumbnailPreviewWrapper" class="thumbnail-preview-box" style="display: none;">
+                    <img id="thumbnailPreviewImg" src="" alt="Thumbnail Preview">
+                </div>
+
+                <div class="form-group">
+                    <label for="projectTagsInput">Teknologi / Tags (Pisahkan koma)</label>
+                    <input type="text" id="projectTagsInput" placeholder="React.js, Laravel, Tailwind CSS" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="projectDescInput">Deskripsi Proyek</label>
+                    <textarea id="projectDescInput" rows="4" placeholder="Jelaskan fitur dan tujuan proyek..." required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="projectGithubInput">Link GitHub (Opsional)</label>
+                        <input type="url" id="projectGithubInput" placeholder="https://github.com/...">
+                    </div>
+                    <div class="form-group">
+                        <label for="projectDemoInput">Link Demo Live (Opsional)</label>
+                        <input type="url" id="projectDemoInput" placeholder="https://...">
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="btnCancelModal">Batal</button>
+                    <button type="submit" class="btn btn-primary" id="btnSaveProject">
+                        Simpan Proyek <i class="fa-solid fa-floppy-disk"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase SDK (v8 Compat) -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <!-- Firebase Config & Admin Script -->
+    <script src="firebase-config.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

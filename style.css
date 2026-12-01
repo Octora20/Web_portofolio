@@ -1665,3 +1665,127 @@ body.dark-theme .icon-moon { display: inline-block; color: #22d3ee; }
         padding: 0.3rem 0.55rem;
     }
 }
+
+/* ==================== TABBED OS & ALT+TAB SWITCHER ==================== */
+.os-window.tab-hidden {
+    display: none !important;
+}
+
+.tray-switcher-btn {
+    padding: 0.14rem 0.45rem;
+    font-size: 0.72rem;
+    font-family: var(--body-font);
+}
+
+.alt-tab-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+.alt-tab-overlay.open {
+    display: flex;
+}
+
+.alt-tab-panel {
+    width: 100%;
+    max-width: 760px;
+    max-height: 88vh;
+    overflow-y: auto;
+}
+
+.alt-tab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.85rem;
+    padding: 1.1rem;
+}
+
+.alt-tab-card {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    background: var(--win-inset-alt);
+    color: var(--text-color);
+    border: 2px solid var(--bevel-mid-dark);
+    cursor: pointer;
+    padding: 0;
+    overflow: hidden;
+    transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.alt-tab-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--first-color);
+}
+
+.alt-tab-card.selected {
+    border: 3px solid #22d3ee;
+    box-shadow: 0 0 0 2px var(--first-color);
+}
+
+.alt-tab-card-head {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.65rem;
+    background: var(--win-title-inactive);
+    color: #ffffff;
+    font-family: var(--pixel-font);
+    font-size: 0.68rem;
+}
+
+.alt-tab-card.selected .alt-tab-card-head {
+    background: var(--win-title-active);
+}
+
+.alt-tab-card-preview {
+    padding: 0.85rem 0.75rem;
+    min-height: 76px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: var(--smaller-font-size);
+    color: var(--text-color-light);
+}
+
+.alt-tab-card-preview.cmd-preview {
+    background: #040b0e;
+    color: #39ff14;
+}
+
+.preview-badge {
+    align-self: flex-start;
+    font-family: var(--lcd-font);
+    font-size: 0.92rem;
+    padding: 0.05rem 0.4rem;
+    background: var(--first-color);
+    color: #ffffff;
+}
+
+.alt-tab-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.65rem 1.1rem;
+    border-top: 1px solid var(--bevel-mid-dark);
+    font-size: var(--smaller-font-size);
+    color: var(--text-color-light);
+}
+
+@media screen and (max-width: 480px) {
+    .tray-switcher-btn span {
+        display: none;
+    }
+    .alt-tab-grid {
+        grid-template-columns: 1fr;
+    }
+}

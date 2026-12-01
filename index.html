@@ -39,6 +39,7 @@
                     <li><a href="#about" class="nav-link" data-window="win-about"><u>E</u>dit (Tentang)</a></li>
                     <li><a href="#projects" class="nav-link" data-window="win-projects"><u>V</u>iew (Proyek)</a></li>
                     <li><a href="#contact" class="nav-link" data-window="win-contact"><u>M</u>ail (Kontak)</a></li>
+                    <li><a href="#terminal" class="nav-link" data-window="win-terminal"><u>C</u>md</a></li>
                 </ul>
                 <div class="nav-close" id="navClose" title="Tutup Menu">
                     <i class="fa-solid fa-xmark"></i>
@@ -52,6 +53,11 @@
                 <a href="https://github.com/Octora20" target="_blank" rel="noopener noreferrer" class="nav-social-link" title="GitHub"><i class="fa-brands fa-github"></i> GitHub</a>
                 <a href="https://www.linkedin.com/in/yohan-octora-ramadhani-1308002b3/" target="_blank" rel="noopener noreferrer" class="nav-social-link" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
             </div>
+
+            <button class="os-btn alt-tab-trigger" id="altTabBtnTop" type="button" title="Window Switcher (Alt+Q / Ctrl+Space)">
+                <i class="fa-solid fa-layer-group"></i>
+                <span class="theme-label">Alt+Tab</span>
+            </button>
 
             <button class="os-btn theme-toggle" id="themeToggle" aria-label="Ganti Tema Retro (Classic / CRT Dark)" title="Ganti Tema Classic / CRT Dark">
                 <i class="fa-solid fa-desktop icon-sun"></i>
@@ -595,6 +601,9 @@
         </div>
 
         <div class="taskbar-tray">
+            <button type="button" class="tray-switcher-btn os-btn btn-sm" id="altTabBtnTray" title="Alt+Tab Window Switcher (Alt+Q)">
+                <i class="fa-solid fa-window-restore"></i> <span>Switch</span>
+            </button>
             <button type="button" class="tray-sound-btn" id="soundToggle" title="Toggle 8-bit OS Sound" aria-label="Toggle Sound">
                 <i class="fa-solid fa-volume-high"></i>
             </button>
@@ -602,6 +611,62 @@
             <span class="tray-clock" id="taskbarClock">18:38</span>
         </div>
     </footer>
+
+    <!-- Alt+Tab Style Window Switcher Modal -->
+    <div class="alt-tab-overlay" id="altTabOverlay" aria-hidden="true">
+        <div class="alt-tab-panel os-window active-window">
+            <div class="window-titlebar">
+                <div class="window-title-left">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span class="window-title-text">OctoOS Task Switcher (Alt+Q / Klik Kartu)</span>
+                </div>
+                <div class="window-controls">
+                    <button type="button" class="win-btn" id="altTabCloseBtn" aria-label="Close">×</button>
+                </div>
+            </div>
+            <div class="alt-tab-grid" id="altTabGrid">
+                <button type="button" class="alt-tab-card selected" data-switch-window="win-home">
+                    <div class="alt-tab-card-head"><i class="fa-solid fa-computer"></i> Profile.exe</div>
+                    <div class="alt-tab-card-preview">
+                        <span class="preview-badge">HERO</span>
+                        <p>developer_profile.js &amp; Sys Specs</p>
+                    </div>
+                </button>
+                <button type="button" class="alt-tab-card" data-switch-window="win-terminal">
+                    <div class="alt-tab-card-head"><i class="fa-solid fa-terminal"></i> Cmd_Prompt.exe</div>
+                    <div class="alt-tab-card-preview cmd-preview">
+                        <span class="preview-badge">SHELL</span>
+                        <p>C:\OCTO_OS&gt; help, matrix, skills</p>
+                    </div>
+                </button>
+                <button type="button" class="alt-tab-card" data-switch-window="win-about">
+                    <div class="alt-tab-card-head"><i class="fa-solid fa-file-lines"></i> About_Me.txt</div>
+                    <div class="alt-tab-card-preview">
+                        <span class="preview-badge">DOCS</span>
+                        <p>Biodata, ITATS &amp; Skill Bars</p>
+                    </div>
+                </button>
+                <button type="button" class="alt-tab-card" data-switch-window="win-projects">
+                    <div class="alt-tab-card-head"><i class="fa-solid fa-folder-open"></i> Projects/</div>
+                    <div class="alt-tab-card-preview">
+                        <span class="preview-badge">EXPLORER</span>
+                        <p>Web &amp; Mobile Portfolio</p>
+                    </div>
+                </button>
+                <button type="button" class="alt-tab-card" data-switch-window="win-contact">
+                    <div class="alt-tab-card-head"><i class="fa-solid fa-envelope"></i> Send_Mail.exe</div>
+                    <div class="alt-tab-card-preview">
+                        <span class="preview-badge">MAIL</span>
+                        <p>Kirim Pesan &amp; Kontak</p>
+                    </div>
+                </button>
+            </div>
+            <div class="alt-tab-footer">
+                <span>Tip: Gunakan <strong>Alt+Q</strong> / <strong>Arrow</strong> + <strong>Enter</strong>, atau klik langsung</span>
+                <button type="button" class="os-btn btn-sm" id="altTabShowAllBtn">Tampilkan Semua Jendela</button>
+            </div>
+        </div>
+    </div>
 
     <!-- Desktop Right-Click Context Menu -->
     <div class="os-context-menu" id="desktopContextMenu" role="menu">

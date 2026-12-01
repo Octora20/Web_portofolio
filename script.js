@@ -78,14 +78,48 @@ if (themeButton) {
     });
 }
 
-/* ==================== RETRO OS WINDOW MANAGER ==================== */
+/* ==================== RETRO OS WINDOW MANAGER & ALT+TAB SWITCHER ==================== */
 (function initWindowManager() {
-    const windows = document.querySelectorAll('.os-window');
+    const windows = document.querySelectorAll('.os-window:not(.alt-tab-panel)');
     const taskbarTabs = document.querySelectorAll('.taskbar-tab');
+    const topNavLinks = document.querySelectorAll('.nav-link[data-window]');
     const startBtn = document.getElementById('startBtn');
     const startMenu = document.getElementById('startMenu');
     const restoreAllBtn = document.getElementById('restoreAllWindows');
+
+    const altTabOverlay = document.getElementById('altTabOverlay');
+    const altTabCards = Array.from(document.querySelectorAll('.alt-tab-card'));
+    const altTabBtnTop = document.getElementById('altTabBtnTop');
+    const altTabBtnTray = document.getElementById('altTabBtnTray');
+    const altTabCloseBtn = document.getElementById('altTabCloseBtn');
+    const altTabShowAllBtn = document.getElementById('altTabShowAllBtn');
+
     let topZIndex = 20;
+    let altTabIndex = 0;
+
+    // Default startup: Profile.exe + Cmd_Prompt.exe langsung terbuka, halaman lain jadi tab
+    const defaultOpenIds = new Set(['win-home', 'win-terminal']);
+    windows.forEach(w => {
+        const wId = w.getAttribute('data-window-id');
+        if (wId && !defaultOpenIds.has(wId)) {
+            w.classList.add('tab-hidden');
+        }
+    });
+
+    function revealInside(win) {
+        if (!win) return;
+        win.querySelectorAll('.scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .scroll-reveal-scale')
+            .forEach(el => el.classList.add('revealed'));
+    }
+
+    function syncActiveIndicators(winId) {
+        taskbarTabs.forEach(tab => {
+            tab.classList.toggle('active', tab.getAttribute('data-window-target') === winId);
+        });
+        topNavLinks.forEach(link => {
+            link.classList.toggle('active-link', link.getAttribute('data-window') === winId);
+        });
+    }
 
     function focusWindow(win) {
         if (!win) return;
@@ -93,22 +127,43 @@ if (themeButton) {
         win.style.zIndex = topZIndex;
         windows.forEach(w => w.classList.remove('active-window'));
         win.classList.add('active-window');
-
         const winId = win.getAttribute('data-window-id');
-        taskbarTabs.forEach(tab => {
-            tab.classList.toggle('active', tab.getAttribute('data-window-target') === winId);
-        });
+        if (winId) syncActiveIndicators(winId);
     }
 
-    function openAndFocusWindow(winId) {
+    function switchToWindow(winId) {
         const targetWin = document.querySelector(`.os-window[data-window-id="${winId}"]`);
         if (!targetWin) return;
-        targetWin.classList.remove('minimized');
+
+        windows.forEach(w => {
+            if (w === targetWin) {
+                w.classList.remove('tab-hidden', 'minimized');
+            } else {
+                w.classList.remove('maximized');
+                w.classList.add('tab-hidden');
+            }
+        });
+
+        revealInside(targetWin);
         focusWindow(targetWin);
-        if (!targetWin.classList.contains('maximized')) {
-            targetWin.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        if (winId === 'win-terminal') {
+            const cmdInput = document.getElementById('cmdInput');
+            if (cmdInput) setTimeout(() => cmdInput.focus(), 120);
         }
         if (startMenu) startMenu.classList.remove('open');
+    }
+
+    function showAllWindows() {
+        windows.forEach(w => {
+            w.classList.remove('tab-hidden', 'minimized', 'maximized');
+            w.style.transform = '';
+            revealInside(w);
+        });
+        if (startMenu) startMenu.classList.remove('open');
+        closeAltTab();
+        focusWindow(windows[0]);
     }
 
     windows.forEach(win => {
@@ -149,7 +204,6 @@ if (themeButton) {
             });
         }
 
-        // Smooth drag by titlebar using transform
         if (titlebar) {
             let isDragging = false;
             let startX = 0, startY = 0;
@@ -176,7 +230,6 @@ if (themeButton) {
                 isDragging = false;
             });
 
-            // Double-click titlebar to maximize/restore
             titlebar.addEventListener('dblclick', (e) => {
                 if (e.target.closest('.window-controls')) return;
                 win.classList.toggle('maximized');
@@ -185,31 +238,21 @@ if (themeButton) {
         }
     });
 
-    // Taskbar tabs
+    // Taskbar tabs -> switch ke tab/jendela terkait
     taskbarTabs.forEach(tab => {
         tab.addEventListener('click', () => {
             const winId = tab.getAttribute('data-window-target');
-            const targetWin = document.querySelector(`.os-window[data-window-id="${winId}"]`);
-            if (!targetWin) return;
-
-            if (targetWin.classList.contains('minimized')) {
-                openAndFocusWindow(winId);
-            } else if (targetWin.classList.contains('active-window')) {
-                targetWin.classList.add('minimized');
-                tab.classList.remove('active');
-            } else {
-                openAndFocusWindow(winId);
-            }
+            if (winId) switchToWindow(winId);
         });
     });
 
-    // Desktop icons, Start menu items, and CTA window links
+    // Desktop icons, Start menu items, Top Nav links, and CTA window links
     document.querySelectorAll('[data-open-window], [data-window]').forEach(trigger => {
         trigger.addEventListener('click', (e) => {
             const winId = trigger.getAttribute('data-open-window') || trigger.getAttribute('data-window');
             if (winId) {
                 e.preventDefault();
-                openAndFocusWindow(winId);
+                switchToWindow(winId);
             }
         });
     });
@@ -228,17 +271,104 @@ if (themeButton) {
         });
     }
 
-    // Restore all windows
     if (restoreAllBtn) {
-        restoreAllBtn.addEventListener('click', () => {
-            windows.forEach(w => {
-                w.classList.remove('minimized', 'maximized');
-                w.style.transform = '';
-            });
-            if (startMenu) startMenu.classList.remove('open');
-            focusWindow(windows[0]);
+        restoreAllBtn.addEventListener('click', showAllWindows);
+    }
+
+    // ==================== ALT+TAB TASK SWITCHER ====================
+    function highlightAltTabCard(idx) {
+        if (!altTabCards.length) return;
+        altTabIndex = ((idx % altTabCards.length) + altTabCards.length) % altTabCards.length;
+        altTabCards.forEach((card, i) => {
+            card.classList.toggle('selected', i === altTabIndex);
         });
     }
+
+    let altTabOpenedByKey = false;
+
+    function openAltTab(startNext = false, byKeyboard = false) {
+        if (!altTabOverlay) return;
+        altTabOpenedByKey = byKeyboard;
+        const activeWin = document.querySelector('.os-window.active-window:not(.alt-tab-panel)');
+        const activeId = activeWin ? activeWin.getAttribute('data-window-id') : 'win-home';
+        const foundIdx = altTabCards.findIndex(c => c.getAttribute('data-switch-window') === activeId);
+        altTabOverlay.classList.add('open');
+        highlightAltTabCard(startNext ? (foundIdx + 1) : Math.max(0, foundIdx));
+        if (window.octoPlayBeep) window.octoPlayBeep(820, 0.04);
+    }
+
+    function closeAltTab() {
+        altTabOpenedByKey = false;
+        if (altTabOverlay) altTabOverlay.classList.remove('open');
+    }
+
+    function confirmAltTab() {
+        const selectedCard = altTabCards[altTabIndex];
+        closeAltTab();
+        if (selectedCard) {
+            const winId = selectedCard.getAttribute('data-switch-window');
+            if (winId) switchToWindow(winId);
+        }
+    }
+
+    if (altTabBtnTop) altTabBtnTop.addEventListener('click', () => openAltTab(false, false));
+    if (altTabBtnTray) altTabBtnTray.addEventListener('click', () => openAltTab(false, false));
+    if (altTabCloseBtn) altTabCloseBtn.addEventListener('click', closeAltTab);
+    if (altTabShowAllBtn) altTabShowAllBtn.addEventListener('click', showAllWindows);
+
+    if (altTabOverlay) {
+        altTabOverlay.addEventListener('click', (e) => {
+            if (e.target === altTabOverlay) closeAltTab();
+        });
+    }
+
+    altTabCards.forEach((card, i) => {
+        card.addEventListener('click', () => {
+            highlightAltTabCard(i);
+            confirmAltTab();
+        });
+    });
+
+    // Keyboard shortcut: Alt+Q atau Ctrl+Space (dan Alt+Tab jika tidak dicegat OS)
+    document.addEventListener('keydown', (e) => {
+        const isOpen = altTabOverlay && altTabOverlay.classList.contains('open');
+
+        if ((e.altKey && e.key.toLowerCase() === 'q') || (e.ctrlKey && e.code === 'Space') || (e.altKey && e.key === 'Tab')) {
+            e.preventDefault();
+            if (!isOpen) {
+                openAltTab(true, true);
+            } else {
+                altTabOpenedByKey = true;
+                highlightAltTabCard(altTabIndex + (e.shiftKey ? -1 : 1));
+            }
+            return;
+        }
+
+        if (!isOpen) return;
+
+        if (e.key === 'ArrowRight' || e.key === 'Tab') {
+            e.preventDefault();
+            highlightAltTabCard(altTabIndex + 1);
+        } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            highlightAltTabCard(altTabIndex - 1);
+        } else if (e.key === 'Enter') {
+            e.preventDefault();
+            confirmAltTab();
+        } else if (e.key === 'Escape') {
+            e.preventDefault();
+            closeAltTab();
+        }
+    });
+
+    // Saat Alt atau Ctrl dilepas, langsung masuk ke tab yang sedang disorot
+    document.addEventListener('keyup', (e) => {
+        if (!altTabOpenedByKey) return;
+        if (!altTabOverlay || !altTabOverlay.classList.contains('open')) return;
+        if (e.key === 'Alt' || e.key === 'Control') {
+            confirmAltTab();
+        }
+    });
 
     // Live Taskbar Clock
     const clockEl = document.getElementById('taskbarClock');

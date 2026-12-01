@@ -1,43 +1,29 @@
-/* ==================== SHOW MENU ==================== */
+/* ==================== SHOW / HIDE MOBILE MENU ==================== */
 const navMenu = document.getElementById('navMenu'),
       navToggle = document.getElementById('navToggle'),
-      navClose = document.getElementById('navClose')
+      navClose = document.getElementById('navClose');
 
-if(navToggle){
+if (navToggle) {
     navToggle.addEventListener('click', () => {
-        navMenu.classList.add('show-menu')
-    })
+        navMenu.classList.add('show-menu');
+    });
 }
 
-if(navClose){
+if (navClose) {
     navClose.addEventListener('click', () => {
-        navMenu.classList.remove('show-menu')
-    })
+        navMenu.classList.remove('show-menu');
+    });
 }
 
-/* ==================== REMOVE MENU ON LINK CLICK ==================== */
-const navLink = document.querySelectorAll('.nav-link')
-
-const linkAction = () => {
-    const navMenu = document.getElementById('navMenu')
-    navMenu.classList.remove('show-menu')
-}
-navLink.forEach(n => n.addEventListener('click', linkAction))
-
-/* ==================== SCROLL HEADER EFFECT ==================== */
-const scrollHeader = () => {
-    const header = document.getElementById('header')
-    if(window.scrollY >= 50) {
-        document.querySelector('.header').classList.add('scroll-header');
-    } else {
-        document.querySelector('.header').classList.remove('scroll-header');
-    }
-}
-window.addEventListener('scroll', scrollHeader)
+const navLinks = document.querySelectorAll('.nav-link');
+navLinks.forEach(n => n.addEventListener('click', () => {
+    if (navMenu) navMenu.classList.remove('show-menu');
+}));
 
 /* ==================== SCROLL PROGRESS BAR ==================== */
 window.addEventListener('scroll', () => {
     const progressBar = document.getElementById('progressBar');
+    if (!progressBar) return;
     const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
     if (totalHeight > 0) {
         const progress = (window.scrollY / totalHeight) * 100;
@@ -46,60 +32,234 @@ window.addEventListener('scroll', () => {
 });
 
 /* ==================== ACTIVE LINK STATE ON SCROLL ==================== */
-const sections = document.querySelectorAll('section[id]')
+const sections = document.querySelectorAll('section[id]');
 
 const scrollActive = () => {
-    const scrollDown = window.scrollY
-
+    const scrollDown = window.scrollY;
     sections.forEach(current => {
-        const sectionHeight = current.offsetHeight,
-              sectionTop = current.offsetTop - 58,
-              sectionId = current.getAttribute('id'),
-              sectionsClass = document.querySelector('.nav-menu a[href*=' + sectionId + ']')
+        const sectionHeight = current.offsetHeight;
+        const sectionTop = current.offsetTop - 90;
+        const sectionId = current.getAttribute('id');
+        const sectionsClass = document.querySelector(`.nav-menu a[href*="${sectionId}"]`);
+        if (!sectionsClass) return;
 
-        if(scrollDown > sectionTop && scrollDown <= sectionTop + sectionHeight) {
-            sectionsClass.classList.add('active-link')
+        if (scrollDown > sectionTop && scrollDown <= sectionTop + sectionHeight) {
+            sectionsClass.classList.add('active-link');
         } else {
-            sectionsClass.classList.remove('active-link')
+            sectionsClass.classList.remove('active-link');
         }
-    })
-}
-window.addEventListener('scroll', scrollActive)
+    });
+};
+window.addEventListener('scroll', scrollActive);
 
-/* ==================== DARK LIGHT THEME ==================== */
-const themeButton = document.getElementById('themeToggle')
-const darkTheme = 'dark-theme'
-const lightTheme = 'light-theme'
+/* ==================== RETRO OS THEME TOGGLE (CLASSIC / CRT DARK) ==================== */
+const themeButton = document.getElementById('themeToggle');
+const darkTheme = 'dark-theme';
+const lightTheme = 'light-theme';
 
-// Read selected theme from localStorage
-const selectedTheme = localStorage.getItem('selected-theme')
-
-// Check if user has selected a theme previously
-if (selectedTheme) {
-  document.body.className = selectedTheme
+const selectedTheme = localStorage.getItem('selected-theme');
+if (selectedTheme === darkTheme) {
+    document.body.classList.remove(lightTheme);
+    document.body.classList.add(darkTheme);
 } else {
-  // Default is dark-theme
-  document.body.className = darkTheme
+    document.body.classList.remove(darkTheme);
+    document.body.classList.add(lightTheme);
 }
 
-// Activate / deactivate the theme manually with the button
-themeButton.addEventListener('click', () => {
-    if (document.body.classList.contains(darkTheme)) {
-        document.body.classList.replace(darkTheme, lightTheme)
-        localStorage.setItem('selected-theme', lightTheme)
-    } else {
-        document.body.classList.replace(lightTheme, darkTheme)
-        localStorage.setItem('selected-theme', darkTheme)
+if (themeButton) {
+    themeButton.addEventListener('click', () => {
+        if (document.body.classList.contains(darkTheme)) {
+            document.body.classList.replace(darkTheme, lightTheme);
+            localStorage.setItem('selected-theme', lightTheme);
+        } else {
+            document.body.classList.replace(lightTheme, darkTheme);
+            localStorage.setItem('selected-theme', darkTheme);
+        }
+    });
+}
+
+/* ==================== RETRO OS WINDOW MANAGER ==================== */
+(function initWindowManager() {
+    const windows = document.querySelectorAll('.os-window');
+    const taskbarTabs = document.querySelectorAll('.taskbar-tab');
+    const startBtn = document.getElementById('startBtn');
+    const startMenu = document.getElementById('startMenu');
+    const restoreAllBtn = document.getElementById('restoreAllWindows');
+    let topZIndex = 20;
+
+    function focusWindow(win) {
+        if (!win) return;
+        topZIndex += 1;
+        win.style.zIndex = topZIndex;
+        windows.forEach(w => w.classList.remove('active-window'));
+        win.classList.add('active-window');
+
+        const winId = win.getAttribute('data-window-id');
+        taskbarTabs.forEach(tab => {
+            tab.classList.toggle('active', tab.getAttribute('data-window-target') === winId);
+        });
     }
-})
+
+    function openAndFocusWindow(winId) {
+        const targetWin = document.querySelector(`.os-window[data-window-id="${winId}"]`);
+        if (!targetWin) return;
+        targetWin.classList.remove('minimized');
+        focusWindow(targetWin);
+        if (!targetWin.classList.contains('maximized')) {
+            targetWin.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        if (startMenu) startMenu.classList.remove('open');
+    }
+
+    windows.forEach(win => {
+        win.addEventListener('mousedown', () => focusWindow(win));
+
+        const minBtn = win.querySelector('.win-min');
+        const maxBtn = win.querySelector('.win-max');
+        const closeBtn = win.querySelector('.win-close');
+        const titlebar = win.querySelector('[data-drag-handle]');
+
+        if (minBtn) {
+            minBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                win.classList.remove('maximized');
+                win.classList.add('minimized');
+                const winId = win.getAttribute('data-window-id');
+                taskbarTabs.forEach(tab => {
+                    if (tab.getAttribute('data-window-target') === winId) {
+                        tab.classList.remove('active');
+                    }
+                });
+            });
+        }
+
+        if (maxBtn) {
+            maxBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                win.classList.toggle('maximized');
+                focusWindow(win);
+            });
+        }
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                win.classList.remove('maximized');
+                win.classList.add('minimized');
+            });
+        }
+
+        // Smooth drag by titlebar using transform
+        if (titlebar) {
+            let isDragging = false;
+            let startX = 0, startY = 0;
+            let currentX = 0, currentY = 0;
+
+            titlebar.addEventListener('mousedown', (e) => {
+                if (e.target.closest('.window-controls') || win.classList.contains('maximized')) return;
+                if (window.innerWidth <= 768) return;
+                isDragging = true;
+                focusWindow(win);
+                startX = e.clientX - currentX;
+                startY = e.clientY - currentY;
+                e.preventDefault();
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                currentX = e.clientX - startX;
+                currentY = e.clientY - startY;
+                win.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+            });
+
+            document.addEventListener('mouseup', () => {
+                isDragging = false;
+            });
+
+            // Double-click titlebar to maximize/restore
+            titlebar.addEventListener('dblclick', (e) => {
+                if (e.target.closest('.window-controls')) return;
+                win.classList.toggle('maximized');
+                focusWindow(win);
+            });
+        }
+    });
+
+    // Taskbar tabs
+    taskbarTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const winId = tab.getAttribute('data-window-target');
+            const targetWin = document.querySelector(`.os-window[data-window-id="${winId}"]`);
+            if (!targetWin) return;
+
+            if (targetWin.classList.contains('minimized')) {
+                openAndFocusWindow(winId);
+            } else if (targetWin.classList.contains('active-window')) {
+                targetWin.classList.add('minimized');
+                tab.classList.remove('active');
+            } else {
+                openAndFocusWindow(winId);
+            }
+        });
+    });
+
+    // Desktop icons, Start menu items, and CTA window links
+    document.querySelectorAll('[data-open-window], [data-window]').forEach(trigger => {
+        trigger.addEventListener('click', (e) => {
+            const winId = trigger.getAttribute('data-open-window') || trigger.getAttribute('data-window');
+            if (winId) {
+                e.preventDefault();
+                openAndFocusWindow(winId);
+            }
+        });
+    });
+
+    // Start Menu toggle
+    if (startBtn && startMenu) {
+        startBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            startMenu.classList.toggle('open');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!startMenu.contains(e.target) && !startBtn.contains(e.target)) {
+                startMenu.classList.remove('open');
+            }
+        });
+    }
+
+    // Restore all windows
+    if (restoreAllBtn) {
+        restoreAllBtn.addEventListener('click', () => {
+            windows.forEach(w => {
+                w.classList.remove('minimized', 'maximized');
+                w.style.transform = '';
+            });
+            if (startMenu) startMenu.classList.remove('open');
+            focusWindow(windows[0]);
+        });
+    }
+
+    // Live Taskbar Clock
+    const clockEl = document.getElementById('taskbarClock');
+    function updateClock() {
+        if (!clockEl) return;
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        clockEl.textContent = `${hh}:${mm}`;
+    }
+    updateClock();
+    setInterval(updateClock, 15000);
+})();
 
 /* ==================== PROJECT CATEGORY FILTER ==================== */
 function applyProjectFilter(filterValue) {
     const currentCards = document.querySelectorAll('.project-card');
     currentCards.forEach(card => {
         const cardCat = (card.getAttribute('data-category') || '').toLowerCase();
-        const matches = filterValue === 'all' || 
-                        cardCat.includes(filterValue) || 
+        const matches = filterValue === 'all' ||
+                        cardCat.includes(filterValue) ||
                         (filterValue === 'web' && (cardCat.includes('web') || !cardCat.includes('mobile'))) ||
                         (filterValue === 'mobile' && (cardCat.includes('mobile') || cardCat.includes('android') || cardCat.includes('flutter')));
 
@@ -111,10 +271,10 @@ function applyProjectFilter(filterValue) {
             }, 10);
         } else {
             card.style.opacity = '0';
-            card.style.transform = 'scale(0.88)';
+            card.style.transform = 'scale(0.92)';
             setTimeout(() => {
                 card.style.display = 'none';
-            }, 250);
+            }, 200);
         }
     });
 }
@@ -154,111 +314,64 @@ function typeEffect() {
     let typeSpeed = isDeleting ? 45 : 90;
 
     if (!isDeleting && charIndex === currentWord.length) {
-        typeSpeed = 2200; // Pause at end of word
+        typeSpeed = 2200;
         isDeleting = true;
     } else if (isDeleting && charIndex === 0) {
         isDeleting = false;
         wordIndex = (wordIndex + 1) % typewriterWords.length;
-        typeSpeed = 400; // Pause before typing next
+        typeSpeed = 400;
     }
 
     setTimeout(typeEffect, typeSpeed);
 }
 typeEffect();
 
-/* ==================== 3D INTERACTIVE TILT EFFECT ==================== */
-function add3DTilt(element, maxTilt = 8) {
-    if (!element) return;
-    element.addEventListener('mousemove', (e) => {
-        const rect = element.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-
-        const rotateX = ((y - centerY) / centerY) * -maxTilt;
-        const rotateY = ((x - centerX) / centerX) * maxTilt;
-
-        element.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-8px) scale(1.02)`;
-    });
-
-    element.addEventListener('mouseleave', () => {
-        element.style.transform = '';
-    });
-}
-
-const heroCard = document.querySelector('.hero-card');
-if (heroCard) add3DTilt(heroCard, 6);
-
-/* ==================== CUSTOM CURSOR LOGIC ==================== */
-const cursor = document.querySelector('.custom-cursor');
-const cursorDot = document.querySelector('.custom-cursor-dot');
-
-if (cursor && cursorDot) {
-    document.addEventListener('mousemove', (e) => {
-        cursor.style.left = e.clientX + 'px';
-        cursor.style.top = e.clientY + 'px';
-        cursorDot.style.left = e.clientX + 'px';
-        cursorDot.style.top = e.clientY + 'px';
-    });
-
-    document.addEventListener('mouseover', (e) => {
-        if (e.target.closest('a, button, .filter-btn, .skill-tag, .project-card, .contact-card, .stat-item, .stat-card')) {
-            document.body.classList.add('hovering');
-        } else {
-            document.body.classList.remove('hovering');
-        }
-    });
-}
-
 /* ==================== CONTACT FORM HANDLER (FIRESTORE SYNC) ==================== */
-const contactForm = document.getElementById('contactForm')
-const formFeedback = document.getElementById('formFeedback')
+const contactForm = document.getElementById('contactForm');
+const formFeedback = document.getElementById('formFeedback');
 
 if (contactForm) {
     contactForm.addEventListener('submit', async (e) => {
-        e.preventDefault()
+        e.preventDefault();
 
-        const submitBtn = contactForm.querySelector('.btn-submit')
-        const originalBtnHTML = submitBtn.innerHTML
-        const nameVal = document.getElementById('name').value.trim()
-        const emailVal = document.getElementById('email').value.trim()
-        const messageVal = document.getElementById('message').value.trim()
+        const submitBtn = contactForm.querySelector('.btn-submit');
+        const originalBtnHTML = submitBtn.innerHTML;
+        const nameVal = document.getElementById('name').value.trim();
+        const emailVal = document.getElementById('email').value.trim();
+        const messageVal = document.getElementById('message').value.trim();
 
-        // Disable button and show loading state
-        submitBtn.disabled = true
-        submitBtn.innerHTML = 'Mengirim... <i class="fa-solid fa-circle-notch fa-spin"></i>'
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = 'Mengirim... <i class="fa-solid fa-circle-notch fa-spin"></i>';
 
         try {
-            // Jika Firebase sudah dikonfigurasi, simpan ke Firestore
             if (typeof db !== 'undefined') {
                 await db.collection('messages').add({
                     name: nameVal,
                     email: emailVal,
                     message: messageVal,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
-                })
+                });
             }
 
-            formFeedback.innerText = 'Terima kasih! Pesan Anda telah berhasil dikirim.'
-            formFeedback.className = 'form-feedback success'
-            formFeedback.style.display = 'block'
-            contactForm.reset()
+            formFeedback.innerText = 'Terima kasih! Pesan Anda telah berhasil dikirim.';
+            formFeedback.className = 'form-feedback success';
+            formFeedback.style.display = 'block';
+            contactForm.reset();
         } catch (error) {
-            console.error('Error saving message to Firestore:', error)
-            formFeedback.innerText = 'Pesan terkirim (Mode Offline / Simulasi).'
-            formFeedback.className = 'form-feedback success'
-            formFeedback.style.display = 'block'
-            contactForm.reset()
+            console.error('Error saving message to Firestore:', error);
+            formFeedback.innerText = 'Pesan terkirim (Mode Offline / Simulasi).';
+            formFeedback.className = 'form-feedback success';
+            formFeedback.style.display = 'block';
+            contactForm.reset();
         } finally {
-            submitBtn.disabled = false
-            submitBtn.innerHTML = originalBtnHTML
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHTML;
 
             setTimeout(() => {
-                formFeedback.style.display = 'none'
-            }, 5000)
+                formFeedback.style.display = 'none';
+            }, 5000);
         }
-    })
+    });
 }
 
 /* ==================== SCROLL REVEAL OBSERVER ==================== */
@@ -268,7 +381,6 @@ const initScrollReveal = () => {
     );
 
     if (!('IntersectionObserver' in window)) {
-        // Fallback for older browsers
         revealElements.forEach(el => el.classList.add('revealed'));
         return;
     }
@@ -277,20 +389,18 @@ const initScrollReveal = () => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('revealed');
-                // Once revealed, unobserve to keep performance 60fps
                 observer.unobserve(entry.target);
             }
         });
     }, {
         root: null,
-        threshold: 0.12, // Trigged when 12% of element is visible
-        rootMargin: '0px 0px -40px 0px' // Slight offset so animation triggers naturally before hitting center
+        threshold: 0.08,
+        rootMargin: '0px 0px -20px 0px'
     });
 
     revealElements.forEach(el => revealObserver.observe(el));
 };
 
-// Initialize after DOM is ready
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
         initScrollReveal();
@@ -320,7 +430,6 @@ function syncFirestoreProjects() {
                 projects.push({ id: doc.id, ...doc.data() });
             });
 
-            // Sort by createdAt desc
             projects.sort((a, b) => {
                 const timeA = a.createdAt ? (a.createdAt.toMillis ? a.createdAt.toMillis() : (a.createdAt.seconds || 0)) : 0;
                 const timeB = b.createdAt ? (b.createdAt.toMillis ? b.createdAt.toMillis() : (b.createdAt.seconds || 0)) : 0;
@@ -332,7 +441,6 @@ function syncFirestoreProjects() {
                 const tagsHtml = (data.tags || []).map(t => `<span>${t}</span>`).join('');
                 const delayClass = `delay-${(index % 3) + 1}`;
 
-                // Use image thumbnail if provided, otherwise fallback to styled gradient placeholder
                 const imgMarkup = data.imageUrl
                     ? `<img src="${data.imageUrl}" alt="${data.title}" class="project-img-thumb" onerror="this.outerHTML='<div class=\\'project-img-placeholder gradient-project-${(index % 2) + 1}\\'><i class=\\'fa-solid fa-code project-icon\\'></i></div>'">`
                     : `<div class="project-img-placeholder gradient-project-${(index % 2) + 1}">
@@ -342,7 +450,7 @@ function syncFirestoreProjects() {
                 const categoryAttr = (data.category || 'web').toLowerCase().includes('mobile') ? 'mobile' : 'web';
 
                 html += `
-                    <div class="project-card glass-panel scroll-reveal-scale revealed ${delayClass}" data-category="${categoryAttr}">
+                    <div class="project-card retro-panel scroll-reveal-scale revealed ${delayClass}" data-category="${categoryAttr}">
                         <div class="project-img-wrapper">
                             ${imgMarkup}
                         </div>
@@ -354,8 +462,8 @@ function syncFirestoreProjects() {
                                 ${tagsHtml}
                             </div>
                             <div class="project-links">
-                                ${data.githubUrl ? `<a href="${data.githubUrl}" target="_blank" rel="noopener noreferrer" aria-label="GitHub Sumber Proyek"><i class="fa-brands fa-github"></i></a>` : ''}
-                                ${data.demoUrl ? `<a href="${data.demoUrl}" target="_blank" rel="noopener noreferrer" aria-label="Demo Langsung Proyek"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : ''}
+                                ${data.githubUrl ? `<a href="${data.githubUrl}" target="_blank" rel="noopener noreferrer" aria-label="GitHub Sumber Proyek"><i class="fa-brands fa-github"></i> Repo</a>` : ''}
+                                ${data.demoUrl ? `<a href="${data.demoUrl}" target="_blank" rel="noopener noreferrer" aria-label="Demo Langsung Proyek"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>` : ''}
                             </div>
                         </div>
                     </div>
@@ -363,7 +471,6 @@ function syncFirestoreProjects() {
             });
             projectsContainer.innerHTML = html;
 
-            // Re-apply active category filter
             const activeFilterBtn = document.querySelector('.filter-btn.active');
             if (activeFilterBtn) {
                 applyProjectFilter(activeFilterBtn.getAttribute('data-filter'));
@@ -382,7 +489,6 @@ function syncFirestoreProfile() {
         if (!doc.exists) return;
         const data = doc.data();
 
-        // 1. Hero Title & Name
         const heroName = document.getElementById('heroName');
         const heroRole = document.getElementById('heroRole');
         const heroDescription = document.getElementById('heroDescription');
@@ -394,7 +500,6 @@ function syncFirestoreProfile() {
         if (data.heroDesc && heroDescription) heroDescription.textContent = data.heroDesc;
         if (data.avatarUrl && heroAvatarImg) heroAvatarImg.src = data.avatarUrl;
 
-        // 2. Code Card Mockup
         if (heroCodeSnippet && data.name) {
             const skillsFormatted = (data.skills || ['React', 'JavaScript', 'Laravel', 'Flutter'])
                 .map(s => `    <span class="string">'${s}'</span>`).join(',\n');
@@ -410,7 +515,6 @@ ${skillsFormatted}
 };`;
         }
 
-        // 3. Stats Pill
         const statLangNum = document.getElementById('statLangNum');
         const statToolsNum = document.getElementById('statToolsNum');
         const statExpNum = document.getElementById('statExpNum');
@@ -419,7 +523,6 @@ ${skillsFormatted}
         if (data.statTools && statToolsNum) statToolsNum.textContent = data.statTools;
         if (data.statExp && statExpNum) statExpNum.textContent = data.statExp;
 
-        // 4. About Bio
         const aboutBio1 = document.getElementById('aboutBio1');
         if (data.bioAbout && aboutBio1) aboutBio1.textContent = data.bioAbout;
     }, (error) => {
@@ -427,5 +530,278 @@ ${skillsFormatted}
     });
 }
 
+/* ==================== 8-BIT RETRO SOUND EFFECTS (WEB AUDIO) ==================== */
+(function initRetroSound() {
+    const soundBtn = document.getElementById('soundToggle');
+    let soundEnabled = localStorage.getItem('octo-os-sound') !== 'muted';
+    let audioCtx = null;
 
+    function updateSoundIcon() {
+        if (!soundBtn) return;
+        soundBtn.classList.toggle('muted', !soundEnabled);
+        soundBtn.innerHTML = soundEnabled
+            ? '<i class="fa-solid fa-volume-high"></i>'
+            : '<i class="fa-solid fa-volume-xmark"></i>';
+    }
+    updateSoundIcon();
 
+    function playBeep(freq = 660, duration = 0.045, type = 'square') {
+        if (!soundEnabled) return;
+        try {
+            if (!audioCtx) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (!Ctx) return;
+                audioCtx = new Ctx();
+            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        } catch (_) {}
+    }
+
+    if (soundBtn) {
+        soundBtn.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            localStorage.setItem('octo-os-sound', soundEnabled ? 'on' : 'muted');
+            updateSoundIcon();
+            if (soundEnabled) playBeep(880, 0.06);
+        });
+    }
+
+    document.addEventListener('click', (e) => {
+        if (e.target.closest('.os-btn, .win-btn, .desktop-icon, .taskbar-tab, .start-item, .context-item')) {
+            playBeep(720, 0.035, 'square');
+        }
+    });
+
+    window.octoPlayBeep = playBeep;
+})();
+
+/* ==================== INTERACTIVE CMD_PROMPT.EXE ==================== */
+(function initInteractiveTerminal() {
+    const cmdForm = document.getElementById('cmdForm');
+    const cmdInput = document.getElementById('cmdInput');
+    const cmdOutput = document.getElementById('cmdOutput');
+    const cmdScreen = document.getElementById('cmdScreen');
+    const cmdChips = document.querySelectorAll('.cmd-chip');
+
+    if (!cmdForm || !cmdInput || !cmdOutput) return;
+
+    function appendLine(text, cls = '') {
+        const div = document.createElement('div');
+        div.className = `cmd-line ${cls}`.trim();
+        div.textContent = text;
+        cmdOutput.appendChild(div);
+        if (cmdScreen) cmdScreen.scrollTop = cmdScreen.scrollHeight;
+    }
+
+    function runCommand(rawCmd) {
+        const cmd = rawCmd.trim().toLowerCase();
+        if (!cmd) return;
+
+        appendLine(`C:\\OCTO_OS> ${rawCmd}`, 'cmd-success');
+
+        switch (cmd) {
+            case 'help':
+                appendLine('Perintah yang tersedia:', 'cmd-info');
+                appendLine('  whoami    - Info singkat tentang Yohan');
+                appendLine('  skills    - Daftar keahlian & persentase');
+                appendLine('  projects  - Daftar proyek unggulan');
+                appendLine('  contact   - Info kontak & buka Send_Mail.exe');
+                appendLine('  theme     - Ganti tema Classic Teal <-> CRT Dark');
+                appendLine('  matrix    - Jalankan simulasi CRT matrix');
+                appendLine('  date      - Tampilkan tanggal & waktu sistem');
+                appendLine('  clear     - Bersihkan layar terminal');
+                break;
+
+            case 'whoami':
+                appendLine('Nama      : Yohan Octora Ramadhani', 'cmd-info');
+                appendLine('Role      : Front-End & Mobile Developer');
+                appendLine('Kampus    : Teknik Informatika - ITATS Surabaya');
+                appendLine('Fokus     : React.js, Laravel, Flutter, React Native');
+                break;
+
+            case 'skills':
+                appendLine('[WEB]    HTML/CSS [#########.] 90%', 'cmd-success');
+                appendLine('[WEB]    PHP/Laravel [########..] 80%', 'cmd-success');
+                appendLine('[WEB]    JavaScript [#######...] 75%', 'cmd-success');
+                appendLine('[WEB]    React.js [######....] 60%', 'cmd-info');
+                appendLine('[MOBILE] React Native [######....] 60%', 'cmd-info');
+                appendLine('[MOBILE] Flutter [###.......] 30%', 'cmd-warn');
+                break;
+
+            case 'projects':
+                appendLine('1. Dealer Management System Dashboard (Laravel, PHP, MySQL)', 'cmd-info');
+                appendLine('2. RumahSewaBL - Rental Platform (React.js, Tailwind)', 'cmd-info');
+                appendLine('Membuka jendela C:\\Projects\\...', 'cmd-success');
+                const projBtn = document.querySelector('[data-open-window="win-projects"]');
+                if (projBtn) projBtn.click();
+                break;
+
+            case 'contact':
+                appendLine('Email  : yohanoctora04@gmail.com', 'cmd-info');
+                appendLine('Lokasi : Surabaya, Indonesia');
+                appendLine('Membuka Send_Mail.exe...', 'cmd-success');
+                const mailBtn = document.querySelector('[data-open-window="win-contact"]');
+                if (mailBtn) mailBtn.click();
+                break;
+
+            case 'theme':
+                const themeBtn = document.getElementById('themeToggle');
+                if (themeBtn) themeBtn.click();
+                appendLine('Tema Retro OS berhasil diganti!', 'cmd-warn');
+                break;
+
+            case 'date':
+            case 'ver':
+                appendLine(`OctoOS 98 [Version 4.10.2026] | ${new Date().toLocaleString('id-ID')}`, 'cmd-info');
+                break;
+
+            case 'matrix':
+                appendLine('01001111 01100011 01110100 01101111 01001111 01010011', 'cmd-success');
+                appendLine('>> ACCESS GRANTED: STARTING MATRIX RAIN... <<', 'cmd-warn');
+                if (window.octoPlayBeep) window.octoPlayBeep(1040, 0.08);
+                if (window.startMatrixRain) window.startMatrixRain();
+                break;
+
+            case 'clear':
+            case 'cls':
+                cmdOutput.innerHTML = '';
+                break;
+
+            default:
+                appendLine(`'${cmd}' is not recognized as an internal command. Ketik 'help'.`, 'cmd-error');
+        }
+    }
+
+    cmdForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = cmdInput.value;
+        cmdInput.value = '';
+        runCommand(val);
+    });
+
+    cmdChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+            const cmd = chip.getAttribute('data-cmd');
+            runCommand(cmd);
+            cmdInput.focus();
+        });
+    });
+})();
+
+/* ==================== DESKTOP RIGHT-CLICK CONTEXT MENU ==================== */
+(function initDesktopContextMenu() {
+    const ctxMenu = document.getElementById('desktopContextMenu');
+    if (!ctxMenu) return;
+
+    document.addEventListener('contextmenu', (e) => {
+        if (e.target.closest('input, textarea, a')) return;
+        e.preventDefault();
+        const x = Math.min(e.clientX, window.innerWidth - 230);
+        const y = Math.min(e.clientY, window.innerHeight - 190);
+        ctxMenu.style.left = `${x}px`;
+        ctxMenu.style.top = `${y}px`;
+        ctxMenu.classList.add('open');
+    });
+
+    document.addEventListener('click', () => {
+        ctxMenu.classList.remove('open');
+    });
+
+    ctxMenu.querySelectorAll('.context-item').forEach(item => {
+        item.addEventListener('click', () => {
+            const action = item.getAttribute('data-ctx-action');
+            if (action === 'terminal') {
+                const btn = document.querySelector('[data-open-window="win-terminal"]');
+                if (btn) btn.click();
+            } else if (action === 'theme') {
+                const tBtn = document.getElementById('themeToggle');
+                if (tBtn) tBtn.click();
+            } else if (action === 'restore') {
+                const rBtn = document.getElementById('restoreAllWindows');
+                if (rBtn) rBtn.click();
+            } else if (action === 'refresh') {
+                document.body.style.opacity = '0.7';
+                setTimeout(() => { document.body.style.opacity = '1'; }, 120);
+            }
+            ctxMenu.classList.remove('open');
+        });
+    });
+})();
+
+/* ==================== MATRIX RAIN OVERLAY ==================== */
+(function initMatrixRain() {
+    const overlay = document.getElementById('matrixOverlay');
+    const canvas = document.getElementById('matrixCanvas');
+    if (!overlay || !canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    const chars = '01OCTOOSYOHANITATSアイウエオカキクケコサシスセソ0123456789ABCDEF';
+    const fontSize = 16;
+    let columns = 0;
+    let drops = [];
+    let timerId = null;
+
+    function setupCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        columns = Math.floor(canvas.width / fontSize);
+        drops = Array.from({ length: columns }, () => Math.floor(Math.random() * -20));
+    }
+
+    function drawFrame() {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.06)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = '#39ff14';
+        ctx.font = `${fontSize}px "Fira Code", monospace`;
+
+        for (let i = 0; i < drops.length; i++) {
+            const char = chars[Math.floor(Math.random() * chars.length)];
+            const x = i * fontSize;
+            const y = drops[i] * fontSize;
+            ctx.fillText(char, x, y);
+
+            if (y > canvas.height && Math.random() > 0.975) {
+                drops[i] = 0;
+            }
+            drops[i] += 1;
+        }
+    }
+
+    function stopMatrix() {
+        overlay.classList.remove('active');
+        if (timerId) {
+            clearInterval(timerId);
+            timerId = null;
+        }
+    }
+
+    window.startMatrixRain = function () {
+        setupCanvas();
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        overlay.classList.add('active');
+        if (timerId) clearInterval(timerId);
+        timerId = setInterval(drawFrame, 40);
+    };
+
+    overlay.addEventListener('click', stopMatrix);
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('active')) {
+            stopMatrix();
+        }
+    });
+    window.addEventListener('resize', () => {
+        if (overlay.classList.contains('active')) setupCanvas();
+    });
+})();

@@ -3,96 +3,149 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portofolio Web | Developer Informatika ITATS</title>
+    <title>OctoOS 98 | Portofolio Yohan Octora Ramadhani</title>
     <meta name="description" content="Portofolio Front-End Developer dan mahasiswa Teknik Informatika di ITATS Surabaya. Spesialisasi dalam React, JavaScript, PHP, dan Laravel.">
-    
-    <!-- Google Fonts -->
+
+    <!-- Google Fonts: Retro Pixel + Monospace -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="dark-theme">
-    <!-- Custom Cursor -->
-    <div class="custom-cursor"></div>
-    <div class="custom-cursor-dot"></div>
+<body class="light-theme retro-os">
+    <!-- Subtle CRT Scanline Overlay (Toggleable / Theme-aware) -->
+    <div class="crt-overlay" aria-hidden="true"></div>
 
-    <!-- Scroll Progress Bar -->
+    <!-- Top Scroll / System Load Bar -->
     <div class="scroll-progress-container">
         <div class="scroll-progress-bar" id="progressBar"></div>
     </div>
 
-    <!-- Dynamic Background Orbs -->
-    <div class="bg-orbs">
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        <div class="orb orb-3"></div>
-    </div>
-
-    <!-- Header / Navigation -->
-    <header class="header">
-        <nav class="nav container">
-            <a href="#" class="logo">
-                <span class="logo-accent">&lt;</span>Octo<span class="logo-accent">.Ramadhan/&gt;</span>
+    <!-- Classic OS Top Menu Bar (Mac/Retro Hybrid Status Strip) -->
+    <header class="os-menubar header">
+        <div class="menubar-left">
+            <a href="#home" class="menubar-brand logo">
+                <i class="fa-solid fa-terminal"></i>
+                <span>Octo OS<span class="version-tag">v98.26</span></span>
             </a>
-            
-            <div class="nav-menu" id="navMenu">
+            <nav class="nav-menu" id="navMenu">
                 <ul class="nav-list">
-                    <li><a href="#home" class="nav-link active-link">Beranda</a></li>
-                    <li><a href="#about" class="nav-link">Tentang</a></li>
-                    <li><a href="#projects" class="nav-link">Proyek</a></li>
-                    <li><a href="#contact" class="nav-link">Kontak</a></li>
+                    <li><a href="#home" class="nav-link active-link" data-window="win-home"><u>F</u>ile (Beranda)</a></li>
+                    <li><a href="#about" class="nav-link" data-window="win-about"><u>E</u>dit (Tentang)</a></li>
+                    <li><a href="#projects" class="nav-link" data-window="win-projects"><u>V</u>iew (Proyek)</a></li>
+                    <li><a href="#contact" class="nav-link" data-window="win-contact"><u>M</u>ail (Kontak)</a></li>
                 </ul>
-                <div class="nav-close" id="navClose">
+                <div class="nav-close" id="navClose" title="Tutup Menu">
                     <i class="fa-solid fa-xmark"></i>
                 </div>
+            </nav>
+        </div>
+
+        <div class="menubar-right nav-actions">
+            <div class="nav-socials-desktop">
+                <a href="https://www.instagram.com/octoramadhan_/" target="_blank" rel="noopener noreferrer" class="nav-social-link" title="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+                <a href="https://github.com/Octora20" target="_blank" rel="noopener noreferrer" class="nav-social-link" title="GitHub"><i class="fa-brands fa-github"></i> GitHub</a>
+                <a href="https://www.linkedin.com/in/yohan-octora-ramadhani-1308002b3/" target="_blank" rel="noopener noreferrer" class="nav-social-link" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
             </div>
 
-            <div class="nav-actions">
-                <!-- Social Links in Header (Desktop) -->
-                <div class="nav-socials-desktop">
-                    <a href="https://www.instagram.com/octoramadhan_/" target="_blank" rel="noopener noreferrer" class="nav-social-link"><i class="fa-brands fa-instagram"></i> Instagram</a>
-                    <a href="https://github.com/Octora20" target="_blank" rel="noopener noreferrer" class="nav-social-link"><i class="fa-brands fa-github"></i> Github</a>
-                    <a href="https://www.linkedin.com/in/yohan-octora-ramadhani-1308002b3/" target="_blank" rel="noopener noreferrer" class="nav-social-link"><i class="fa-brands fa-linkedin-in"></i> Linkedin</a>
-                </div>
+            <button class="os-btn theme-toggle" id="themeToggle" aria-label="Ganti Tema Retro (Classic / CRT Dark)" title="Ganti Tema Classic / CRT Dark">
+                <i class="fa-solid fa-desktop icon-sun"></i>
+                <i class="fa-solid fa-moon icon-moon"></i>
+                <span class="theme-label">Theme</span>
+            </button>
 
-                <!-- Theme Toggle Button -->
-                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light theme">
-                    <i class="fa-solid fa-sun icon-sun"></i>
-                    <i class="fa-solid fa-moon icon-moon"></i>
-                </button>
-                
-                <div class="nav-toggle" id="navToggle">
-                    <i class="fa-solid fa-bars-staggered"></i>
-                </div>
+            <div class="nav-toggle os-btn" id="navToggle" title="Menu">
+                <i class="fa-solid fa-bars"></i>
             </div>
-        </nav>
+        </div>
     </header>
 
-    <main class="main">
-        <!-- Hero Section -->
-        <section class="hero section" id="home">
-            <div class="hero-container container grid">
-                <!-- Left: Mock Code Card -->
-                <div class="hero-card glass-panel scroll-reveal-left">
-                    <div class="card-header">
-                        <div class="card-dots">
-                            <span class="dot red"></span>
-                            <span class="dot yellow"></span>
-                            <span class="dot green"></span>
-                        </div>
-                        <span class="card-title">developer_profile.js</span>
+    <!-- Desktop Workspace -->
+    <div class="os-desktop">
+        <!-- Left Desktop Shortcut Icons -->
+        <aside class="desktop-icons" aria-label="Desktop Shortcuts">
+            <button type="button" class="desktop-icon" data-open-window="win-home">
+                <div class="icon-box icon-cyan"><i class="fa-solid fa-computer"></i></div>
+                <span>Profile.exe</span>
+            </button>
+            <button type="button" class="desktop-icon" data-open-window="win-about">
+                <div class="icon-box icon-yellow"><i class="fa-solid fa-file-lines"></i></div>
+                <span>About_Me.txt</span>
+            </button>
+            <button type="button" class="desktop-icon" data-open-window="win-projects">
+                <div class="icon-box icon-folder"><i class="fa-solid fa-folder-open"></i></div>
+                <span>Projects/</span>
+            </button>
+            <button type="button" class="desktop-icon" data-open-window="win-contact">
+                <div class="icon-box icon-green"><i class="fa-solid fa-envelope"></i></div>
+                <span>Send_Mail.exe</span>
+            </button>
+            <button type="button" class="desktop-icon" data-open-window="win-terminal">
+                <div class="icon-box icon-dos"><i class="fa-solid fa-terminal"></i></div>
+                <span>Cmd_Prompt.exe</span>
+            </button>
+            <a href="https://github.com/Octora20" target="_blank" rel="noopener noreferrer" class="desktop-icon">
+                <div class="icon-box icon-dark"><i class="fa-brands fa-github"></i></div>
+                <span>GitHub.lnk</span>
+            </a>
+            <a href="admin.html" class="desktop-icon">
+                <div class="icon-box icon-red"><i class="fa-solid fa-gear"></i></div>
+                <span>Admin.msc</span>
+            </a>
+        </aside>
+
+        <!-- Main Windowed Content Area -->
+        <main class="main os-workspace">
+
+            <!-- WINDOW 1: HERO / PROFILE.EXE -->
+            <section class="hero section os-window active-window" id="home" data-window-id="win-home">
+                <div class="window-titlebar" data-drag-handle>
+                    <div class="window-title-left">
+                        <i class="fa-solid fa-terminal"></i>
+                        <span class="window-title-text">C:\OCTO_OS\Profile.exe — developer_profile.js</span>
                     </div>
-                    <div class="card-body">
-                        <div class="card-profile-img-wrapper">
-                            <img src="avatar.png" alt="Yohan Profile Picture" class="card-profile-img" id="heroAvatarImg">
-                        </div>
-                        <pre><code id="heroCodeSnippet"><span class="keyword">const</span> developer = {
+                    <div class="window-controls">
+                        <button type="button" class="win-btn win-min" aria-label="Minimize" title="Minimize">_</button>
+                        <button type="button" class="win-btn win-max" aria-label="Maximize" title="Maximize">□</button>
+                        <button type="button" class="win-btn win-close" aria-label="Close" title="Close">×</button>
+                    </div>
+                </div>
+                <div class="window-menubar">
+                    <span>File</span>
+                    <span>Edit</span>
+                    <span>Build</span>
+                    <span>Help</span>
+                </div>
+                <div class="window-body">
+                    <div class="hero-container grid">
+                        <!-- Left: Retro MS-DOS / IDE Sub-Window -->
+                        <div class="hero-card retro-panel scroll-reveal-left">
+                            <div class="card-header">
+                                <div class="card-header-left">
+                                    <i class="fa-solid fa-code"></i>
+                                    <span class="card-title">MS-DOS Editor — developer_profile.js</span>
+                                </div>
+                                <div class="card-win-btns" aria-hidden="true">
+                                    <span class="card-win-btn">_</span>
+                                    <span class="card-win-btn">×</span>
+                                </div>
+                            </div>
+                            <div class="card-body retro-terminal">
+                                <div class="terminal-top-row">
+                                    <div class="card-profile-img-wrapper">
+                                        <img src="avatar.png" alt="Yohan Profile Picture" class="card-profile-img" id="heroAvatarImg">
+                                    </div>
+                                    <div class="terminal-cmd-info">
+                                        <span class="terminal-prompt">C:\OCTO_OS&gt; type developer_profile.js</span>
+                                        <span class="terminal-meta">STATUS: ONLINE | MEM: 640KB</span>
+                                    </div>
+                                </div>
+                                <pre><code id="heroCodeSnippet"><span class="keyword">const</span> developer = {
   name: <span class="string">'Yohan Octora Ramadhani'</span>,
   role: <span class="string">'Front-End & Mobile Dev'</span>,
   education: <span class="string">'Informatics ITATS'</span>,
@@ -102,288 +155,468 @@
   ],
   passion: <span class="string">'Interactive UI/UX'</span>
 };</code></pre>
-                    </div>
-                </div>
-
-                <!-- Center: Greeting & Intro -->
-                <div class="hero-intro scroll-reveal delay-1">
-                    <span class="hero-tag" id="heroTag">DEVELOPER</span>
-                    <h1 class="hero-title">
-                        Halo, <br>
-                        Saya <span class="gradient-text" id="heroName">Yohan</span>,<br>
-                        <span id="heroRole" class="typewriter-text">Front-End Developer</span><span class="typing-cursor">|</span>
-                    </h1>
-                    <p class="hero-description" id="heroDescription">
-                        Saya membantu mengembangkan solusi website yang interaktif dan responsif menggunakan React dan Laravel.
-                    </p>
-                    <a href="#contact" class="btn btn-primary let-talk-btn">Mari Bicara <i class="fa-solid fa-paper-plane"></i></a>
-                </div>
-
-                <!-- Right: Stats Pill -->
-                <div class="stats-pill glass-panel scroll-reveal-right delay-2">
-                    <div class="stat-item">
-                        <span class="stat-num" id="statLangNum">5</span>
-                        <span class="stat-lbl">Bahasa<br>Pemrograman</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-num" id="statToolsNum">6</span>
-                        <span class="stat-lbl">Development<br>Tools</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-num" id="statExpNum">3+</span>
-                        <span class="stat-lbl">Tahun<br>Belajar & Proyek</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- About Section -->
-        <section class="about section" id="about">
-            <div class="container">
-                <span class="section-subtitle scroll-reveal">Kenalan Lebih Dekat</span>
-                <h2 class="section-title scroll-reveal delay-1">Tentang Saya & Skill</h2>
-
-                <div class="about-container grid">
-                    <div class="about-text-content scroll-reveal-left delay-1">
-                        <h3>Siapa Saya</h3>
-                        <p class="about-description" id="aboutBio1">
-                            Saya adalah seorang Front-End Developer dan mahasiswa Teknik Informatika aktif semester 6 di ITATS (Institut Teknologi Adhitama Surabaya). Fokus utama saya adalah menciptakan antarmuka pengguna (UI) yang lancar dan mengintegrasikannya dengan logika back-end API yang solid.
-                        </p>
-                        <p class="about-description" id="aboutBio2">
-                            Dalam pengembangan aplikasi mobile, saya menggunakan Flutter dan React Native (React) untuk membangun aplikasi Android & iOS yang berkinerja tinggi, responsif, dan interaktif.
-                        </p>
-                        
-                        <div class="about-stats grid">
-                            <div class="stat-card glass-panel scroll-reveal-scale delay-2">
-                                <span class="stat-num" id="statPill1Title">Mobile</span>
-                                <span class="stat-text" id="statPill1Desc">Flutter & React Native</span>
                             </div>
-                            <div class="stat-card glass-panel scroll-reveal-scale delay-3">
-                                <span class="stat-num" id="statPill2Title">Web</span>
-                                <span class="stat-text" id="statPill2Desc">React.js & Laravel</span>
+                        </div>
+
+                        <!-- Center: Greeting & Intro -->
+                        <div class="hero-intro scroll-reveal delay-1">
+                            <span class="hero-tag" id="heroTag">SYS_USER // DEVELOPER</span>
+                            <h1 class="hero-title">
+                                Halo, <br>
+                                Saya <span class="gradient-text" id="heroName">Yohan</span>,<br>
+                                <span id="heroRole" class="typewriter-text">Front-End Developer</span><span class="typing-cursor">_</span>
+                            </h1>
+                            <p class="hero-description" id="heroDescription">
+                                Saya membantu mengembangkan solusi website yang interaktif dan responsif menggunakan React dan Laravel.
+                            </p>
+                            <div class="hero-cta-row">
+                                <a href="#contact" class="os-btn os-btn-primary let-talk-btn" data-open-window="win-contact">
+                                    <i class="fa-solid fa-paper-plane"></i> Mari Bicara
+                                </a>
+                                <a href="#projects" class="os-btn" data-open-window="win-projects">
+                                    <i class="fa-solid fa-folder-open"></i> Buka Proyek
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Right: System Specs / Stats -->
+                        <div class="stats-pill retro-panel scroll-reveal-right delay-2">
+                            <div class="stats-panel-header">SYS_SPECS.INF</div>
+                            <div class="stat-item">
+                                <span class="stat-num" id="statLangNum">5</span>
+                                <span class="stat-lbl">Bahasa<br>Pemrograman</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-num" id="statToolsNum">6</span>
+                                <span class="stat-lbl">Development<br>Tools</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-num" id="statExpNum">3+</span>
+                                <span class="stat-lbl">Tahun<br>Belajar & Proyek</span>
                             </div>
                         </div>
                     </div>
+                </div>
+                <div class="window-statusbar">
+                    <span>Ready</span>
+                    <span>RAM: 640K OK</span>
+                </div>
+            </section>
 
-                    <div class="about-skills-content scroll-reveal-right delay-2">
-                        <h3>Persentase Keahlian</h3>
-                        
-                        <div class="skills-category-card glass-panel scroll-reveal delay-1">
-                            <h4><i class="fa-solid fa-laptop-code"></i> Web Development</h4>
-                            <div class="skill-progress-bar">
-                                <div class="skill-info">
-                                    <span>HTML / CSS</span>
-                                    <span>90%</span>
+            <!-- WINDOW 2: ABOUT_ME.TXT -->
+            <section class="about section os-window" id="about" data-window-id="win-about">
+                <div class="window-titlebar" data-drag-handle>
+                    <div class="window-title-left">
+                        <i class="fa-solid fa-file-lines"></i>
+                        <span class="window-title-text">About_Me.txt — Notepad &amp; Task Manager</span>
+                    </div>
+                    <div class="window-controls">
+                        <button type="button" class="win-btn win-min" aria-label="Minimize" title="Minimize">_</button>
+                        <button type="button" class="win-btn win-max" aria-label="Maximize" title="Maximize">□</button>
+                        <button type="button" class="win-btn win-close" aria-label="Close" title="Close">×</button>
+                    </div>
+                </div>
+                <div class="window-body">
+                    <div class="window-section-header">
+                        <span class="section-subtitle scroll-reveal">C:\DOCS\BIODATA.TXT</span>
+                        <h2 class="section-title scroll-reveal delay-1">Tentang Saya &amp; Skill</h2>
+                    </div>
+
+                    <div class="about-container grid">
+                        <div class="about-text-content retro-inset scroll-reveal-left delay-1">
+                            <h3><i class="fa-solid fa-user-astronaut"></i> Siapa Saya</h3>
+                            <p class="about-description" id="aboutBio1">
+                                Saya adalah seorang Front-End Developer dan mahasiswa Teknik Informatika aktif semester 6 di ITATS (Institut Teknologi Adhitama Surabaya). Fokus utama saya adalah menciptakan antarmuka pengguna (UI) yang lancar dan mengintegrasikannya dengan logika back-end API yang solid.
+                            </p>
+                            <p class="about-description" id="aboutBio2">
+                                Dalam pengembangan aplikasi mobile, saya menggunakan Flutter dan React Native (React) untuk membangun aplikasi Android &amp; iOS yang berkinerja tinggi, responsif, dan interaktif.
+                            </p>
+
+                            <div class="about-stats grid">
+                                <div class="stat-card retro-panel scroll-reveal-scale delay-2">
+                                    <span class="stat-num" id="statPill1Title">Mobile</span>
+                                    <span class="stat-text" id="statPill1Desc">Flutter &amp; React Native</span>
                                 </div>
-                                <div class="progress-track">
-                                    <div class="progress-fill" style="width: 90%;"></div>
+                                <div class="stat-card retro-panel scroll-reveal-scale delay-3">
+                                    <span class="stat-num" id="statPill2Title">Web</span>
+                                    <span class="stat-text" id="statPill2Desc">React.js &amp; Laravel</span>
                                 </div>
                             </div>
-                            <div class="skill-progress-bar">
-                                <div class="skill-info">
-                                    <span>JavaScript</span>
-                                    <span>75%</span>
+                        </div>
+
+                        <div class="about-skills-content scroll-reveal-right delay-2">
+                            <h3><i class="fa-solid fa-microchip"></i> Persentase Keahlian</h3>
+
+                            <div class="skills-category-card retro-panel scroll-reveal delay-1">
+                                <h4><i class="fa-solid fa-laptop-code"></i> Web Development</h4>
+                                <div class="skill-progress-bar">
+                                    <div class="skill-info">
+                                        <span>HTML / CSS</span>
+                                        <span>90%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div class="progress-fill" style="width: 90%;"></div>
+                                    </div>
                                 </div>
-                                <div class="progress-track">
-                                    <div class="progress-fill" style="width: 75%;"></div>
+                                <div class="skill-progress-bar">
+                                    <div class="skill-info">
+                                        <span>JavaScript</span>
+                                        <span>75%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div class="progress-fill" style="width: 75%;"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-progress-bar">
+                                    <div class="skill-info">
+                                        <span>React.js</span>
+                                        <span>60%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div class="progress-fill" style="width: 60%;"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-progress-bar">
+                                    <div class="skill-info">
+                                        <span>PHP / Laravel</span>
+                                        <span>80%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div class="progress-fill" style="width: 80%;"></div>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="skill-progress-bar">
-                                <div class="skill-info">
+
+                            <div class="skills-category-card retro-panel scroll-reveal delay-2">
+                                <h4><i class="fa-solid fa-mobile-screen-button"></i> App Development (Android)</h4>
+                                <div class="skill-progress-bar">
+                                    <div class="skill-info">
+                                        <span>React Native (React)</span>
+                                        <span>60%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div class="progress-fill" style="width: 60%;"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-progress-bar">
+                                    <div class="skill-info">
+                                        <span>Flutter</span>
+                                        <span>30%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div class="progress-fill" style="width: 30%;"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-progress-bar">
+                                    <div class="skill-info">
+                                        <span>Git &amp; Python (Dasar)</span>
+                                        <span>30%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div class="progress-fill" style="width: 30%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="window-statusbar">
+                    <span>UTF-8 | Ln 1, Col 1</span>
+                    <span>ITATS Surabaya</span>
+                </div>
+            </section>
+
+            <!-- WINDOW 3: PROJECTS EXPLORER -->
+            <section class="projects section os-window" id="projects" data-window-id="win-projects">
+                <div class="window-titlebar" data-drag-handle>
+                    <div class="window-title-left">
+                        <i class="fa-solid fa-folder-open"></i>
+                        <span class="window-title-text">C:\Projects\ — File Explorer</span>
+                    </div>
+                    <div class="window-controls">
+                        <button type="button" class="win-btn win-min" aria-label="Minimize" title="Minimize">_</button>
+                        <button type="button" class="win-btn win-max" aria-label="Maximize" title="Maximize">□</button>
+                        <button type="button" class="win-btn win-close" aria-label="Close" title="Close">×</button>
+                    </div>
+                </div>
+                <!-- Explorer Address Bar -->
+                <div class="explorer-addressbar">
+                    <span class="address-label">Address:</span>
+                    <div class="address-input">C:\Users\Yohan\Portofolio\Projects\</div>
+                </div>
+                <div class="window-body">
+                    <div class="window-section-header">
+                        <span class="section-subtitle scroll-reveal">KARYA KREATIF SAYA</span>
+                        <h2 class="section-title scroll-reveal delay-1">Proyek Unggulan</h2>
+                    </div>
+
+                    <!-- Project Category Filters -->
+                    <div class="project-filters scroll-reveal delay-2">
+                        <button class="filter-btn os-btn active" data-filter="all">Semua Proyek</button>
+                        <button class="filter-btn os-btn" data-filter="web">Aplikasi Web</button>
+                        <button class="filter-btn os-btn" data-filter="mobile">Aplikasi Mobile</button>
+                    </div>
+
+                    <!-- Projects Grid -->
+                    <div class="projects-container grid" id="projectsContainer">
+                        <!-- Project 1 -->
+                        <div class="project-card retro-panel scroll-reveal-scale delay-1" data-category="web">
+                            <div class="project-img-wrapper">
+                                <div class="project-img-placeholder gradient-project-1">
+                                    <i class="fa-solid fa-house-chimney project-icon"></i>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <span class="project-category">Aplikasi Web</span>
+                                <h3 class="project-title">Dealer Management System Dashboard</h3>
+                                <p class="project-description">Web internal yang digunakan untuk membantu operasional dealer motor. Sistem ini dirancang untuk mempermudah monitoring data operasional dealer secara terpusat sehingga setiap tim dapat bekerja lebih efisien tanpa harus membuka banyak sistem yang berbeda.</p>
+                                <div class="project-tags">
+                                    <span>Laravel</span>
+                                    <span>PHP</span>
+                                    <span>MySQL</span>
+                                </div>
+                                <div class="project-links">
+                                    <a href="https://github.com/Octora20/tirtoagungmanukan" target="_blank" rel="noopener noreferrer" aria-label="GitHub Sumber Proyek"><i class="fa-brands fa-github"></i> Repo</a>
+                                    <a href="#" aria-label="Demo Langsung Proyek"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Project 2 -->
+                        <div class="project-card retro-panel scroll-reveal-scale delay-2" data-category="web">
+                            <div class="project-img-wrapper">
+                                <div class="project-img-placeholder gradient-project-2">
+                                    <i class="fa-solid fa-key project-icon"></i>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <span class="project-category">Aplikasi Web (Kolaborasi)</span>
+                                <h3 class="project-title">RumahSewaBL - Rental Platform</h3>
+                                <p class="project-description">Antarmuka aplikasi penyewaan tempat tinggal secara modern untuk mempermudah pencarian, pemesanan, dan manajemen sewa rumah.</p>
+                                <div class="project-tags">
                                     <span>React.js</span>
-                                    <span>60%</span>
+                                    <span>Tailwind CSS</span>
+                                    <span>JavaScript</span>
                                 </div>
-                                <div class="progress-track">
-                                    <div class="progress-fill" style="width: 60%;"></div>
-                                </div>
-                            </div>
-                            <div class="skill-progress-bar">
-                                <div class="skill-info">
-                                    <span>PHP / Laravel</span>
-                                    <span>80%</span>
-                                </div>
-                                <div class="progress-track">
-                                    <div class="progress-fill" style="width: 80%;"></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="skills-category-card glass-panel scroll-reveal delay-2">
-                            <h4><i class="fa-solid fa-mobile-screen-button"></i> App Development (Android)</h4>
-                            <div class="skill-progress-bar">
-                                <div class="skill-info">
-                                    <span>React Native (React)</span>
-                                    <span>60%</span>
-                                </div>
-                                <div class="progress-track">
-                                    <div class="progress-fill" style="width: 60%;"></div>
-                                </div>
-                            </div>
-                            <div class="skill-progress-bar">
-                                <div class="skill-info">
-                                    <span>Flutter</span>
-                                    <span>30%</span>
-                                </div>
-                                <div class="progress-track">
-                                    <div class="progress-fill" style="width: 30%;"></div>
-                                </div>
-                            </div>
-                            <div class="skill-progress-bar">
-                                <div class="skill-info">
-                                    <span>Git & Python (Dasar)</span>
-                                    <span>30%</span>
-                                </div>
-                                <div class="progress-track">
-                                    <div class="progress-fill" style="width: 30%;"></div>
+                                <div class="project-links">
+                                    <a href="https://github.com/Mikhael-agung/RumahSewaBL-FE" target="_blank" rel="noopener noreferrer" aria-label="GitHub Sumber Proyek"><i class="fa-brands fa-github"></i> Repo</a>
+                                    <a href="#" aria-label="Demo Langsung Proyek"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
-
-
-        <!-- Projects Section -->
-        <section class="projects section" id="projects">
-            <div class="container">
-                <span class="section-subtitle scroll-reveal">Karya Kreatif Saya</span>
-                <h2 class="section-title scroll-reveal delay-1">Proyek Unggulan</h2>
-
-                <!-- Project Category Filters -->
-                <div class="project-filters scroll-reveal delay-2">
-                    <button class="filter-btn active" data-filter="all">Semua Proyek</button>
-                    <button class="filter-btn" data-filter="web">Aplikasi Web</button>
-                    <button class="filter-btn" data-filter="mobile">Aplikasi Mobile</button>
+                <div class="window-statusbar">
+                    <span>Firestore Sync: Active</span>
+                    <span>View: Large Icons</span>
                 </div>
+            </section>
 
-                <!-- Projects Grid -->
-                <div class="projects-container grid" id="projectsContainer">
-                    <!-- Project 1 -->
-                    <div class="project-card glass-panel scroll-reveal-scale delay-1" data-category="web">
-                        <div class="project-img-wrapper">
-                            <div class="project-img-placeholder gradient-project-1">
-                                <i class="fa-solid fa-house-chimney project-icon"></i>
-                            </div>
-                        </div>
-                        <div class="project-info">
-                            <span class="project-category">Aplikasi Web</span>
-                            <h3 class="project-title">Dealer Management System Dashboard</h3>
-                            <p class="project-description">Web internal yang digunakan untuk membantu operasional dealer motor. Sistem ini dirancang untuk mempermudah monitoring data operasional dealer secara terpusat sehingga setiap tim dapat bekerja lebih efisien tanpa harus membuka banyak sistem yang berbeda.</p>
-                            <div class="project-tags">
-                                <span>Laravel</span>
-                                <span>PHP</span>
-                                <span>MySQL</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://github.com/Octora20/tirtoagungmanukan" target="_blank" rel="noopener noreferrer" aria-label="GitHub Sumber Proyek"><i class="fa-brands fa-github"></i></a>
-                                <a href="#" aria-label="Demo Langsung Proyek"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                            </div>
-                        </div>
+            <!-- WINDOW 4: SEND_MAIL.EXE (CONTACT) -->
+            <section class="contact section os-window" id="contact" data-window-id="win-contact">
+                <div class="window-titlebar" data-drag-handle>
+                    <div class="window-title-left">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span class="window-title-text">Send_Mail.exe — Compose Message</span>
                     </div>
-
-                    <!-- Project 2 -->
-                    <div class="project-card glass-panel scroll-reveal-scale delay-2" data-category="web">
-                        <div class="project-img-wrapper">
-                            <div class="project-img-placeholder gradient-project-2">
-                                <i class="fa-solid fa-key project-icon"></i>
-                            </div>
-                        </div>
-                        <div class="project-info">
-                            <span class="project-category">Aplikasi Web (Kolaborasi)</span>
-                            <h3 class="project-title">RumahSewaBL - Rental Platform</h3>
-                            <p class="project-description">Antarmuka aplikasi penyewaan tempat tinggal secara modern untuk mempermudah pencarian, pemesanan, dan manajemen sewa rumah.</p>
-                            <div class="project-tags">
-                                <span>React.js</span>
-                                <span>Tailwind CSS</span>
-                                <span>JavaScript</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://github.com/Mikhael-agung/RumahSewaBL-FE" target="_blank" rel="noopener noreferrer" aria-label="GitHub Sumber Proyek"><i class="fa-brands fa-github"></i></a>
-                                <a href="#" aria-label="Demo Langsung Proyek"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                            </div>
-                        </div>
+                    <div class="window-controls">
+                        <button type="button" class="win-btn win-min" aria-label="Minimize" title="Minimize">_</button>
+                        <button type="button" class="win-btn win-max" aria-label="Maximize" title="Maximize">□</button>
+                        <button type="button" class="win-btn win-close" aria-label="Close" title="Close">×</button>
                     </div>
                 </div>
-            </div>
-        </section>
+                <div class="window-body">
+                    <div class="window-section-header">
+                        <span class="section-subtitle scroll-reveal">MARI BERKOLABORASI</span>
+                        <h2 class="section-title scroll-reveal delay-1">Hubungi Saya</h2>
+                    </div>
 
-        <!-- Contact Section -->
-        <section class="contact section" id="contact">
-            <div class="container">
-                <span class="section-subtitle scroll-reveal">Mari Berkolaborasi</span>
-                <h2 class="section-title scroll-reveal delay-1">Hubungi Saya</h2>
+                    <div class="contact-container grid">
+                        <div class="contact-info scroll-reveal-left delay-1">
+                            <h3><i class="fa-solid fa-address-book"></i> Informasi Kontak</h3>
+                            <p class="contact-description">
+                                Punya proyek menarik yang ingin dikolaborasikan atau sekadar ingin menyapa? Silakan hubungi saya melalui formulir atau saluran langsung di bawah!
+                            </p>
 
-                <div class="contact-container grid">
-                    <div class="contact-info scroll-reveal-left delay-1">
-                        <h3>Informasi Kontak</h3>
-                        <p class="contact-description">
-                            Punya proyek menarik yang ingin dikolaborasikan atau sekadar ingin menyapa? Silakan hubungi saya melalui formulir atau saluran langsung di bawah!
-                        </p>
-                        
-                        <div class="contact-details">
-                            <div class="contact-card glass-panel scroll-reveal delay-2">
-                                <i class="fa-solid fa-envelope contact-icon"></i>
-                                <div>
-                                    <span class="contact-label">Email Saya</span>
-                                    <a href="mailto:yohanoctora04@gmail.com" class="contact-val">yohanoctora04@gmail.com</a>
+                            <div class="contact-details">
+                                <div class="contact-card retro-panel scroll-reveal delay-2">
+                                    <i class="fa-solid fa-envelope contact-icon"></i>
+                                    <div>
+                                        <span class="contact-label">Email Saya</span>
+                                        <a href="mailto:yohanoctora04@gmail.com" class="contact-val">yohanoctora04@gmail.com</a>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="contact-card glass-panel scroll-reveal delay-3">
-                                <i class="fa-solid fa-map-pin contact-icon"></i>
-                                <div>
-                                    <span class="contact-label">Lokasi</span>
-                                    <span class="contact-val">Surabaya, Indonesia</span>
+                                <div class="contact-card retro-panel scroll-reveal delay-3">
+                                    <i class="fa-solid fa-map-pin contact-icon"></i>
+                                    <div>
+                                        <span class="contact-label">Lokasi</span>
+                                        <span class="contact-val">Surabaya, Indonesia</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="contact-form-wrapper glass-panel scroll-reveal-right delay-2">
-                        <form id="contactForm" class="contact-form">
-                            <div class="form-group">
-                                <label for="name">Nama Anda</label>
-                                <input type="text" id="name" name="name" placeholder="John Doe" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="email">Email Anda</label>
-                                <input type="email" id="email" name="email" placeholder="john@example.com" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="message">Pesan Anda</label>
-                                <textarea id="message" name="message" rows="5" placeholder="Tuliskan ide proyek Anda di sini..." required></textarea>
-                            </div>
-                            <button type="submit" class="btn btn-primary btn-submit">
-                                Kirim Pesan <i class="fa-solid fa-paper-plane"></i>
-                            </button>
-                            <div id="formFeedback" class="form-feedback"></div>
+                        <div class="contact-form-wrapper retro-panel scroll-reveal-right delay-2">
+                            <form id="contactForm" class="contact-form">
+                                <div class="form-group">
+                                    <label for="name">Nama Anda:</label>
+                                    <input type="text" id="name" name="name" placeholder="John Doe" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email Anda:</label>
+                                    <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="message">Pesan Anda:</label>
+                                    <textarea id="message" name="message" rows="5" placeholder="Tuliskan ide proyek Anda di sini..." required></textarea>
+                                </div>
+                                <button type="submit" class="os-btn os-btn-primary btn-submit">
+                                    <i class="fa-solid fa-paper-plane"></i> Kirim Pesan
+                                </button>
+                                <div id="formFeedback" class="form-feedback"></div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="window-statusbar">
+                    <span>SMTP / Firestore Gateway Ready</span>
+                    <span>Port: 443</span>
+                </div>
+            </section>
+
+            <!-- WINDOW 5: CMD_PROMPT.EXE (INTERACTIVE RETRO TERMINAL) -->
+            <section class="terminal section os-window" id="terminal" data-window-id="win-terminal">
+                <div class="window-titlebar" data-drag-handle>
+                    <div class="window-title-left">
+                        <i class="fa-solid fa-terminal"></i>
+                        <span class="window-title-text">C:\WINDOWS\System32\cmd.exe — Interactive Shell</span>
+                    </div>
+                    <div class="window-controls">
+                        <button type="button" class="win-btn win-min" aria-label="Minimize" title="Minimize">_</button>
+                        <button type="button" class="win-btn win-max" aria-label="Maximize" title="Maximize">□</button>
+                        <button type="button" class="win-btn win-close" aria-label="Close" title="Close">×</button>
+                    </div>
+                </div>
+                <div class="window-body">
+                    <div class="cmd-quick-bar">
+                        <span class="cmd-quick-label">Quick Cmd:</span>
+                        <button type="button" class="os-btn btn-sm cmd-chip" data-cmd="help">help</button>
+                        <button type="button" class="os-btn btn-sm cmd-chip" data-cmd="whoami">whoami</button>
+                        <button type="button" class="os-btn btn-sm cmd-chip" data-cmd="skills">skills</button>
+                        <button type="button" class="os-btn btn-sm cmd-chip" data-cmd="projects">projects</button>
+                        <button type="button" class="os-btn btn-sm cmd-chip" data-cmd="theme">theme</button>
+                        <button type="button" class="os-btn btn-sm cmd-chip" data-cmd="matrix">matrix</button>
+                        <button type="button" class="os-btn btn-sm cmd-chip" data-cmd="clear">clear</button>
+                    </div>
+                    <div class="cmd-screen retro-inset" id="cmdScreen">
+                        <div class="cmd-output" id="cmdOutput">
+                            <div class="cmd-line">Microsoft(R) OctoOS 98 [Version 4.10.2026]</div>
+                            <div class="cmd-line">(C) Copyright Yohan Octora Ramadhani. All rights reserved.</div>
+                            <div class="cmd-line">&nbsp;</div>
+                            <div class="cmd-line cmd-info">Ketik <strong>help</strong> atau klik tombol Quick Cmd di atas untuk mencoba perintah interaktif!</div>
+                        </div>
+                        <form class="cmd-input-row" id="cmdForm" autocomplete="off">
+                            <span class="cmd-prompt">C:\OCTO_OS&gt;</span>
+                            <input type="text" id="cmdInput" class="cmd-input" placeholder="ketik perintah (misal: help, whoami, skills)..." aria-label="Terminal Command Input">
                         </form>
                     </div>
                 </div>
-            </div>
-        </section>
-    </main>
+                <div class="window-statusbar">
+                    <span>MS-DOS Prompt Active</span>
+                    <span>Sound: 8-bit WebAudio</span>
+                </div>
+            </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-container container grid">
-            <div>
-                <a href="#" class="logo footer-logo">
-                    <span class="logo-accent">&lt;</span>Octo<span class="logo-accent">.Ramadhan/&gt;</span>
-                </a>
-                <p class="footer-desc">Membangun solusi web premium dan interaktif.</p>
-            </div>
-            
-            <div class="footer-socials">
-                <a href="https://github.com/Octora20" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fa-brands fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/yohan-octora-ramadhani-1308002b3/" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
-                <a href="https://www.instagram.com/octoramadhan_/" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
-            </div>
+            <!-- Footer -->
+            <footer class="footer os-footer retro-panel">
+                <div class="footer-container grid">
+                    <div>
+                        <a href="#home" class="logo footer-logo">
+                            <span class="logo-accent">&lt;</span>Octo<span class="logo-accent">.Ramadhan/&gt;</span>
+                        </a>
+                        <p class="footer-desc">Membangun solusi web retro-modern yang interaktif.</p>
+                    </div>
+
+                    <div class="footer-socials">
+                        <a href="https://github.com/Octora20" target="_blank" rel="noopener noreferrer" class="social-icon os-btn" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/yohan-octora-ramadhani-1308002b3/" target="_blank" rel="noopener noreferrer" class="social-icon os-btn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://www.instagram.com/octoramadhan_/" target="_blank" rel="noopener noreferrer" class="social-icon os-btn" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-copy">
+                    <p>&copy; 2026 Yohan Octora Ramadhani. OctoOS 98 Edition. &bull; <a href="admin.html"><i class="fa-solid fa-lock"></i> Admin.msc</a></p>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Start Menu Popup -->
+    <div class="start-menu" id="startMenu" aria-hidden="true">
+        <div class="start-menu-sidebar">
+            <span>OctoOS<strong>98</strong></span>
         </div>
-        <div class="footer-copy container">
-            <p>&copy; 2026 Yohan Octora Ramadhani. Hak cipta dilindungi undang-undang. &bull; <a href="admin.html" style="color:var(--text-color-light);font-size:0.75rem"><i class="fa-solid fa-lock"></i> Admin</a></p>
+        <div class="start-menu-items">
+            <button type="button" class="start-item" data-open-window="win-home"><i class="fa-solid fa-computer"></i> Profile.exe</button>
+            <button type="button" class="start-item" data-open-window="win-about"><i class="fa-solid fa-file-lines"></i> About_Me.txt</button>
+            <button type="button" class="start-item" data-open-window="win-projects"><i class="fa-solid fa-folder-open"></i> Projects Explorer</button>
+            <button type="button" class="start-item" data-open-window="win-contact"><i class="fa-solid fa-envelope"></i> Send_Mail.exe</button>
+            <button type="button" class="start-item" data-open-window="win-terminal"><i class="fa-solid fa-terminal"></i> Cmd_Prompt.exe</button>
+            <hr class="start-divider">
+            <button type="button" class="start-item" id="restoreAllWindows"><i class="fa-solid fa-window-restore"></i> Restore All Windows</button>
+            <a href="admin.html" class="start-item"><i class="fa-solid fa-user-shield"></i> Admin Control Panel</a>
+        </div>
+    </div>
+
+    <!-- Retro OS Bottom Taskbar -->
+    <footer class="os-taskbar" aria-label="OS Taskbar">
+        <button type="button" class="start-btn os-btn" id="startBtn">
+            <i class="fa-brands fa-windows"></i>
+            <span>Start</span>
+        </button>
+
+        <div class="taskbar-divider"></div>
+
+        <div class="taskbar-windows" id="taskbarWindows">
+            <button type="button" class="taskbar-tab active" data-window-target="win-home">
+                <i class="fa-solid fa-terminal"></i> <span>Profile.exe</span>
+            </button>
+            <button type="button" class="taskbar-tab" data-window-target="win-about">
+                <i class="fa-solid fa-file-lines"></i> <span>About_Me.txt</span>
+            </button>
+            <button type="button" class="taskbar-tab" data-window-target="win-projects">
+                <i class="fa-solid fa-folder-open"></i> <span>Projects/</span>
+            </button>
+            <button type="button" class="taskbar-tab" data-window-target="win-contact">
+                <i class="fa-solid fa-envelope"></i> <span>Send_Mail.exe</span>
+            </button>
+            <button type="button" class="taskbar-tab" data-window-target="win-terminal">
+                <i class="fa-solid fa-terminal"></i> <span>cmd.exe</span>
+            </button>
+        </div>
+
+        <div class="taskbar-tray">
+            <button type="button" class="tray-sound-btn" id="soundToggle" title="Toggle 8-bit OS Sound" aria-label="Toggle Sound">
+                <i class="fa-solid fa-volume-high"></i>
+            </button>
+            <span class="tray-status" title="Online"><i class="fa-solid fa-signal"></i></span>
+            <span class="tray-clock" id="taskbarClock">18:38</span>
         </div>
     </footer>
+
+    <!-- Desktop Right-Click Context Menu -->
+    <div class="os-context-menu" id="desktopContextMenu" role="menu">
+        <button type="button" class="context-item" data-ctx-action="terminal"><i class="fa-solid fa-terminal"></i> Open Cmd_Prompt.exe</button>
+        <button type="button" class="context-item" data-ctx-action="theme"><i class="fa-solid fa-desktop"></i> Switch Theme (Classic/CRT)</button>
+        <button type="button" class="context-item" data-ctx-action="restore"><i class="fa-solid fa-window-restore"></i> Restore All Windows</button>
+        <hr class="start-divider">
+        <button type="button" class="context-item" data-ctx-action="refresh"><i class="fa-solid fa-rotate"></i> Refresh Desktop</button>
+    </div>
+
+    <!-- Matrix Rain Overlay -->
+    <div id="matrixOverlay" class="matrix-overlay" aria-hidden="true">
+        <canvas id="matrixCanvas"></canvas>
+        <div class="matrix-exit-hint">MATRIX MODE // Klik di mana saja atau tekan ESC untuk keluar</div>
+    </div>
 
     <!-- Firebase SDK (v8 Compat) -->
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
